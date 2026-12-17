@@ -121,6 +121,18 @@ input,select{-webkit-user-select:text;user-select:text}
   <div class="drow"><button id="dNo">Abbrechen</button><button id="dYes">Weiter</button></div>
 </div></div>
 
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="lg" id="loginForm">
+    <div class="spark" aria-hidden="true">🔐</div>
+    <h1 id="loginTitle">Willkommen!</h1>
+    <p>Bitte gib das Passwort ein, um den Klicker zu öffnen.</p>
+    <label for="loginPassword">Passwort</label>
+    <input id="loginPassword" type="password" placeholder="Passwort eingeben"
+           autocomplete="current-password" required>
+    <button type="submit">Freischalten</button>
+    <small id="loginError" role="alert" aria-live="polite"></small>
+  </form>
+</div>
 
 <header>
   <style>
@@ -201,6 +213,24 @@ input,select{-webkit-user-select:text;user-select:text}
 <footer class="ver">Klicker · Version 1.1.5 · Entwickelt von Florian ·</footer>
 <script>
 const $=s=>document.querySelector(s);
+
+// Passwortabfrage beim Öffnen der Seite
+const SITE_PASSWORD = "Florian13267D";
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const entered = $("#loginPassword").value;
+  if (entered === SITE_PASSWORD) {
+    $("#login").classList.add("out");
+    setTimeout(() => {
+      $("#login").hidden = true;
+      $("#big").focus();
+    }, 500);
+  } else {
+    $("#loginError").textContent = "Das Passwort ist leider falsch. Bitte erneut versuchen.";
+    $("#loginPassword").value = "";
+    $("#loginPassword").focus();
+  }
+});
 const DEF={n:0,lv:[0,0,0,0,0,0,0,0,0,0],rb:0,clicks:0,ac:[],player:"Spieler",emo:"✨",cur:"Funken",hue:280,fx:"funken",theme:""};
 let S={...DEF};
 
