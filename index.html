@@ -294,7 +294,7 @@ html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{transition:
     <div class="nav-settings" id="set" hidden>
       <label>Dein Name (freiwillig)<input id="iName" maxlength="20" placeholder="Spieler" autocomplete="off"></label>
       <div class="fx-picker" id="fxPicker">
-        <span class="fx-label">Effekt beim Klicken</span>
+        <span class="fx-label">Effekt beim Klicken <span class="beta-badge">BETA</span></span>
         <button type="button" id="fxTrigger" class="fx-trigger" aria-expanded="false" aria-controls="fxChoices" aria-haspopup="true"><span id="fxCurrent">Konfetti</span><span class="fx-arrow" aria-hidden="true">⌄</span></button>
         <div id="fxChoices" class="fx-choices" hidden>
           <button type="button" data-fx="konfetti">Konfetti</button>
@@ -973,6 +973,22 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   renderReact();
 })();
 </script>
+
+  <style>
+  .fx-label .beta-badge {
+    display: inline-block !important;
+    background-color: rgba(250, 204, 21, 0.15) !important;
+    color: #fde047 !important;
+    border: 1px solid rgba(250, 204, 21, 0.5) !important;
+    padding: 2px 7px !important;
+    border-radius: 6px !important;
+    font-size: 0.7em !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    margin-left: 8px !important;
+    vertical-align: middle !important;
+  }
+</style>
 
 </body>
 </html>
