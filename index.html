@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Klicker</title>
@@ -116,80 +116,207 @@ input,select{-webkit-user-select:text;user-select:text}
 @media(max-width:480px){.tabs button{font-size:11px;padding:9px 2px}header{padding:12px}main{padding-left:12px;padding-right:12px}}
 @media(prefers-reduced-motion:reduce){.wrap,header,main{animation:none}.fl{animation-duration:.01s}}
 
-/* Wartungs-Sperrbildschirm */
-#maint-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(19,14,34,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:center}
-:root[data-theme="light"] #maint-overlay{background:rgba(246,243,251,.92)}
-#maint-overlay[hidden]{display:none}
-.maint-box{max-width:480px;padding:34px 28px;border-radius:26px;background:var(--surf);border:2px solid #ff2e55;box-shadow:0 20px 60px rgba(255,23,68,.35);animation:ruhigesLeuchten 4s infinite ease-in-out}
-.maint-box h1{margin:12px 0 8px;color:#ff4d6d;font-size:28px}
-.maint-box p{color:var(--mute);margin:0;font-size:16px;line-height:1.5}
-.admin-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.tog-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-.tog-row input[type=checkbox]{width:22px;height:22px;accent-color:#ff2e55;cursor:pointer}
-.sync-pill{font-size:11px;padding:4px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--mute);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+/* Einheitlicher Hintergrund: keine Streifen oberhalb/unterhalb der Online-Anzeige. */
+html{background:var(--bg)}
+body{background:var(--bg)!important;min-width:320px;overflow-x:clip}
+header{position:sticky!important;top:0!important;z-index:85!important;max-width:none!important;width:100%!important;margin:0!important;border:0!important;background:var(--bg)!important;box-shadow:none!important;justify-content:space-between;padding:14px max(18px,calc((100vw - 1180px)/2 + 18px))!important;animation:none!important;min-height:76px;isolation:isolate;}
+#topBanner{left:50%!important;transform:translateX(-50%)!important;max-width:min(440px,calc(100vw - 225px));}
+#gameNavBackdrop[hidden],#gameNav[hidden],#set[hidden],#otherGames[hidden],#originalGame[hidden],#ticGame[hidden],#reactionGame[hidden],#tttDifficultyWrap[hidden]{display:none!important}
+#gameNavBackdrop{position:fixed;inset:0;background:rgba(9,5,20,.63);backdrop-filter:blur(3px);z-index:119}
+#gameNav{position:fixed;inset:0 auto 0 0;z-index:120;width:min(284px,88vw);height:100vh;height:100dvh;overflow:auto;padding:16px 12px;display:flex;flex-direction:column;gap:1px;background:#171025;color:#faf6ff;border-right:1px solid #433254;box-shadow:15px 0px 38px rgba(0,0,0,.2);animation:slideNav .25s ease both;font-family:inherit}
+@keyframes slideNav{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.nav-top{display:flex;justify-content:space-between;align-items:center;padding:3px 5px 15px;border-bottom:1px solid #463457;font-size:16px}
+.nav-top button{width:35px;height:35px;border-radius:11px;border:1px solid #514063;background:#251a38;color:#fff;font:inherit;font-size:23px;cursor:pointer}
+.nav-label{font-size:11px;color:#bdaee1;letter-spacing:.15em;font-weight:800;margin:15px 5px 10px}
+.nav-items{display:grid;gap:6px}
+.nav-entry{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;width:100%;min-height:47px;padding:12px;border:1px solid transparent;border-radius:12px;background:none;color:#f3ebff;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.nav-entry.selected,.nav-entry[aria-expanded=true]{background:#2e2145;border-color:#ab83ff;color:#b99aff}
+.nav-entry:hover{background:#2a203f}
+.nav-entry small{border-radius:22px;border:1px solid #3e305d;background:#211a32;color:#b49eda;padding:3px 8px;font-size:11px}
+.nav-category{border-top:1px solid #3d2e4d;margin-top:17px}
+.nav-category .nav-label{margin-top:13px}
+.nav-settings{background:#211932;border:1px solid #473656;border-radius:14px;padding:13px 11px;margin-top:8px}
+.nav-settings label{color:#d7c7ea;display:grid;gap:5px;font-size:12px;margin-bottom:12px;font-weight:650}
+.nav-settings input,.nav-settings select{font:inherit;font-size:13px;color:#fff;background:#120e20;border:1px solid #584569;border-radius:9px;padding:9px}
+.nav-inline{display:flex;gap:6px;align-items:stretch}.nav-inline input{width:0;flex:1;min-width:0}.nav-inline .btn-primary{width:65px;padding:8px}
+.nav-reset{border:0;border-radius:11px;background:#d62940;color:#fff;padding:10px;font:inherit;font-weight:800;cursor:pointer;width:100%}
+.nav-foot{margin-top:auto;border-top:1px solid #3d2e4d;padding:17px 0 2px;text-align:center;color:#aa92d1;font-size:11px}
+body.menu-open{overflow:hidden}
+.game-open{width:45px;height:45px;display:grid;place-items:center;padding:0;border-radius:14px;background:linear-gradient(140deg,#6430d7,#ab43f2);border:1px solid #a782ff;cursor:pointer;box-shadow:0 4px 13px #632ee04d}
+.bars{display:flex;flex-direction:column;justify-content:space-between;width:23px;height:20px}.bars i{background:#fff;border-radius:5px;width:100%;height:3px}
+.header{isolation:isolate}#dlg{z-index:145}
+#otherGames{display:block;max-width:950px;margin:0 auto;padding:17px 18px 55px;animation:pageLoadIn .35s both}
+.mini-hero{margin-bottom:12px}.mini-hero h1{font-size:clamp(27px,5vw,39px);letter-spacing:-.05em;margin:6px 0 5px}.mini-hero p{font-size:13px;color:var(--mute);margin:0}.eyebrow{color:var(--a);font-weight:850;font-size:11px;letter-spacing:.16em}
+.mini-content{width:100%;background:var(--surf);border:2px solid var(--line);border-radius:23px;padding:13px 17px 16px;animation:pageLoadIn .3s both}
+.options-button{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.options-button>span:nth-child(2){display:grid;flex:1;gap:2px}.options-button strong{font-size:14px}.options-button small{color:var(--mute);font-size:12px}.options-button .settings-sym{color:var(--a);font-size:20px}.options-button .chevr{color:var(--a);font-size:20px;transition:transform .3s}.options-button[aria-expanded=true] .chevr{transform:rotate(180deg)}
+.options-collapse{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px);transition:grid-template-rows .42s cubic-bezier(.2,.9,.3,1),opacity .3s,transform .42s;pointer-events:none}.options-collapse.expanded{grid-template-rows:1fr;opacity:1;transform:none;pointer-events:auto}
+.options-inner{overflow:hidden;min-height:0}.opt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 9px}.opt-row strong,.option-box label{font-size:13px;font-weight:800}
+.option-box{display:grid;gap:8px;border:1px solid var(--line);border-radius:15px;background:var(--bg);padding:12px 13px;margin:8px 0}.option-box label{display:grid;gap:4px}.option-box label small{color:var(--mute);font-weight:500;font-size:12px}
+.mini-segment{display:flex;gap:4px;border-radius:14px;border:1px solid var(--line);padding:4px;background:var(--bg);width:max-content;max-width:100%}.mini-segment button{min-width:65px;background:transparent;border:0;border-radius:10px;color:var(--mute);padding:9px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s,color .2s}.mini-segment button.active{background:linear-gradient(110deg,var(--a),var(--a2));color:white;box-shadow:0 4px 12px #8240cb44}.mini-segment button:active{transform:scale(.96)}.option-box .mini-segment{width:100%}.option-box .mini-segment button{flex:1}
+.ttt-status{min-height:42px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);border-radius:13px;background:var(--bg);font-weight:800;margin:10px 0 13px;padding:10px}.ttt-status.won{border-color:#42b886;background:#2ecc7120}
+.ttt-board{--sz:3;display:grid;grid-template-columns:repeat(var(--sz),minmax(0,1fr));gap:9px;max-width:345px;margin:0 auto}.ttt-cell{aspect-ratio:1;background:var(--bg);color:var(--a);font-size:clamp(25px,8vw,66px);font-weight:900;border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.ttt-cell.o{color:var(--a2)}.ttt-cell.win{border-color:#4ccb90;background:#46d6981a;animation:playWin .6s ease}.ttt-cell:disabled{opacity:1;cursor:default}.ttt-cell:not(:disabled):hover{border-color:var(--a);transform:translateY(-2px)}
+@keyframes playWin{40%{transform:scale(1.05)}}.ttt-board[data-size="4"]{max-width:370px;gap:7px}.ttt-board[data-size="4"] .ttt-cell{font-size:clamp(22px,7vw,48px)}.ttt-board[data-size="5"]{max-width:380px;gap:6px}.ttt-board[data-size="5"] .ttt-cell{font-size:clamp(19px,6vw,42px);border-radius:10px}
+.game-scores{max-width:490px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px auto}.game-scores>div{display:grid;gap:4px;text-align:center;align-items:center;padding:11px 3px;border:1px solid var(--line);background:var(--bg);border-radius:14px}.game-scores small{font-size:10px;color:var(--mute);font-weight:800}.game-scores b{font-size:24px;font-variant-numeric:tabular-nums}
+.mini-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.mini-cta{border:0;border-radius:13px;background:linear-gradient(110deg,var(--a),var(--a2));color:#fff;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}.mini-cta.outline{background:var(--bg);border:1px solid var(--line);color:var(--ink)}.hint{text-align:center;color:var(--mute);font-size:12px;margin:12px auto 0}
+.react-intro{margin:2px 0 16px;color:var(--mute);line-height:1.6;font-size:14px}.reaction-field{display:flex;flex-direction:column;width:100%;min-height:235px;border:0;border-radius:18px;align-items:center;justify-content:center;gap:12px;color:#fff;cursor:pointer;font:inherit;position:relative;overflow:hidden;background:linear-gradient(130deg,#5231ac,#7d36db);transition:background .2s,transform .2s;touch-action:manipulation}.reaction-field::before{content:"";position:absolute;top:50%;left:50%;width:180px;height:180px;border:2px solid #ffffff22;border-radius:50%;transform:translate(-50%,-50%);animation:reactionOrb 3s ease-in-out infinite}.reaction-field.waiting{background:linear-gradient(135deg,#aa3a4b,#d94365)}.reaction-field.ready{background:linear-gradient(130deg,#127b51,#1caa70)}.reaction-field.early{background:linear-gradient(130deg,#a45d18,#d58c31)}.reaction-field.result{background:linear-gradient(110deg,#4934ab,#9343ea)}.reaction-field>*{z-index:1}.reaction-field b{font-size:clamp(25px,6vw,39px)}.reaction-field small{font-size:14px}.react-symbol{font-size:44px}.react-note{margin:12px 0;padding:12px;text-align:center;border:1px solid var(--line);background:var(--bg);border-radius:12px;color:var(--mute);font-weight:750;font-size:13px}.react-note.success{border-color:#42b886;color:var(--ink)}.score-history{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.score-history>b{font-size:14px}.score-history>div{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.result-chip{border:1px solid var(--line);border-radius:100px;padding:6px 9px;background:var(--surf);font-size:13px;font-weight:750}
+@keyframes reactionOrb{50%{transform:translate(-50%,-50%) scale(1.24);opacity:.6}}
+@media(max-width:780px){header{flex-wrap:wrap;gap:8px;min-height:70px}#topBanner{position:relative!important;order:3;left:auto!important;transform:none!important;margin:3px auto 0;max-width:100%;font-size:12px!important;padding:7px 14px!important}.ctl{margin-left:auto}.ver{position:static;text-align:center}#originalGame{grid-template-columns:minmax(0,1fr)}#originalGame>.card{min-width:0}}
+@media(max-width:480px){header{padding:11px 12px!important}.prof b{font-size:15px}.prof small{font-size:11px}.av{width:38px;height:38px}.game-open{width:39px;height:39px}.bars{width:20px;height:18px}.bars i{height:2.5px}#otherGames{padding:16px 12px 42px}.mini-content{padding:11px}.opt-row{flex-wrap:wrap}.opt-row .mini-segment{width:100%}.mini-segment{max-width:100%}.mini-segment button{min-width:0;flex:1}.ttt-board{width:min(100%,330px)}.game-scores small{font-size:9px}.ttt-status{margin:6px auto 10px}}
+@media(prefers-reduced-motion:reduce){.options-collapse,.options-button .chevr,.reaction-field::before,.ttt-cell.win{animation:none!important;transition:none!important}}
+
+
+/* Schmale helle Abschlusslinie unter dem breiten, einheitlichen Seitenkopf. */
+header::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1180px,calc(100% - 24px));height:3px;border-radius:3px;background:var(--ink);pointer-events:none;z-index:2}
+/* Sanfte Eingangsbewegungen mit wiederhergestellten Klick- und Menueeffekten. */
+header{animation:headerComeback .48s cubic-bezier(.2,.85,.3,1) both!important}
+@keyframes headerComeback{from{opacity:0;filter:blur(4px);translate:0 -11px}to{opacity:1;filter:blur(0);translate:0 0}}
+.game-open{transition:transform .23s cubic-bezier(.2,1.4,.3,1),box-shadow .2s,filter .2s}
+.game-open:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 25px #733ede56}
+.game-open:active{transform:scale(.95)}
+.nav-entry{transition:background .2s,transform .2s,border-color .2s}
+.nav-entry:hover{transform:translateX(3px)}
+.mini-segment button.active{animation:chosenPop .26s cubic-bezier(.3,1.35,.4,1)}
+@keyframes chosenPop{0%{transform:scale(.91)}100%{transform:scale(1)}}
+/* Ladebildschirm nur als optische Animation; der Spielstand wird wie bisher geladen. */
+#reloadSplash[hidden]{display:none!important}
+#reloadSplash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;padding:20px;background:var(--bg);color:var(--ink);opacity:1;visibility:visible;transition:opacity .44s ease,visibility .44s ease;pointer-events:all}
+#reloadSplash.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{width:min(300px,90%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px;animation:splashArrive .6s cubic-bezier(.2,1.3,.3,1) both}
+.splash-logo{font-size:44px;width:89px;height:89px;display:grid;place-items:center;border-radius:29px;color:#fff;background:linear-gradient(135deg,#b349f1,#4834e8);box-shadow:0 0 0 9px #9a46f122,0 16px 35px #7840de55;animation:splashBounce .8s ease-in-out infinite alternate}
+.splash-inner b{font-size:23px;letter-spacing:-.025em}
+.splash-inner small{color:var(--mute);font-size:13px}
+.splash-track{height:7px;max-width:240px;width:100%;overflow:hidden;border-radius:50px;background:var(--line)}
+.splash-progress{height:100%;border-radius:inherit;background:linear-gradient(100deg,#7e3df4,#d24ce8);width:100%;transform-origin:left;transform:scaleX(.01);animation:splashFill .78s cubic-bezier(.25,.9,.4,1) both}
+@keyframes splashFill{0%{transform:scaleX(.02)}100%{transform:scaleX(1)}}
+@keyframes splashBounce{from{transform:translateY(1px) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
+@keyframes splashArrive{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){header,.game-open,.nav-entry,.mini-segment button.active,.splash-logo,.splash-inner,.splash-progress{animation:none!important;transition:none!important}#reloadSplash{transition:none!important}}
+
+
+/* Geschmeidige Navigations- und Schaltflaechenanimationen */
+#gameNav{animation:none;transform:translateX(-105%);opacity:.8;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+#gameNav.nav-visible{transform:translateX(0);opacity:1}
+#gameNavBackdrop{opacity:0;transition:opacity .35s ease}
+#gameNavBackdrop.nav-visible{opacity:1}
+#gameNav .nav-entry,#gameNav .nav-top button,#gameOpen,.mini-cta,.mini-segment button,.options-button,.up,.tabs button,.btn-primary{transition:transform .24s cubic-bezier(.2,1,.3,1),background-color .24s,border-color .24s,box-shadow .24s,filter .24s,color .24s}
+#gameNav .nav-entry:hover,#gameNav .nav-entry:focus-visible,#gameNav .nav-top button:hover,.mini-cta:hover,.mini-segment button:hover,.options-button:hover,.up:hover:not(.no),.tabs button:hover,.btn-primary:hover{transform:translateY(-3px)!important;filter:brightness(1.13)}
+#gameNav .nav-entry:active,#gameNav .nav-top button:active,.mini-cta:active,.mini-segment button:active,.options-button:active{transform:translateY(-1px) scale(.97)!important}
+#gameOpen:hover,#gameOpen:focus-visible{transform:translateY(-4px) scale(1.04)!important}
+#gameOpen:active{transform:translateY(-1px) scale(.95)!important}
+#gameNav .nav-entry[data-select-game]{transition:transform .24s,background-color .24s,box-shadow .24s}
+#gameNav .nav-entry.selected{box-shadow:inset 3px 0 0 #b994ff}
+#gameNav.nav-visible .nav-items .nav-entry{animation:menuItemIn .43s cubic-bezier(.22,1,.36,1) both}
+#gameNav.nav-visible .nav-items .nav-entry:nth-child(2){animation-delay:.045s}
+#gameNav.nav-visible .nav-items .nav-entry:nth-child(3){animation-delay:.09s}
+@keyframes menuItemIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+#set.nav-settings{overflow:hidden;transform-origin:top;will-change:height,opacity}
+#gear span:last-child{display:inline-block;transition:transform .3s}
+#gear[aria-expanded=true] span:last-child{transform:rotate(180deg)}
+.mini-segment button.active{box-shadow:0 4px 18px #8b42f455}
+@media(prefers-reduced-motion:reduce){#gameNav,#gameNavBackdrop,#gameNav .nav-entry,#gameNav .nav-top button,#gameOpen,.mini-cta,.mini-segment button,.options-button,#gear span:last-child{transition:none!important;animation:none!important}}
+
+/* Auswahlkissen gleitet wie der Reiter im Klicker. */
+.mini-segment{position:relative;isolation:isolate}
+.mini-segment::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:var(--pill-w,0px);transform:translateX(var(--pill-x,0px));border-radius:10px;background:linear-gradient(110deg,var(--a),var(--a2));box-shadow:0 4px 13px #8240cb44;transition:transform .48s cubic-bezier(.22,1.15,.35,1),width .48s cubic-bezier(.22,1.15,.35,1);z-index:0;pointer-events:none}
+.mini-segment button{z-index:1;position:relative;transition:color .18s,transform .18s!important}
+.mini-segment button.active{background:transparent!important;box-shadow:none!important;color:#fff}
+.mini-segment button.active{animation:none!important}
+/* Anheben ausschliesslich bei der Menueauswahl, nicht auf jedem Spielelement. */
+.mini-cta:hover,.mini-segment button:hover,.options-button:hover,.up:hover:not(.no),.tabs button:hover,.btn-primary:hover,#gameNav .nav-top button:hover{transform:none!important}
+.mini-cta:active,.options-button:active{transform:scale(.98)!important}
+#gameNav .nav-entry:hover{transform:translateY(-3px)!important}
+/* Ein einziger sofortiger Farbwechsel statt versetzter Uebergaenge. */
+html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){.mini-segment::before{transition:none!important}}
+
+/* Effekt-Auswahl */
+.fx-picker{position:relative;margin:4px 0 15px;color:#e9defd}
+.fx-label{display:block;font-size:13px;font-weight:750;margin-bottom:8px}
+.fx-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #705498;border-radius:12px;background:#1b122d;color:#fff;padding:12px 13px;font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.fx-trigger:hover,.fx-trigger:focus-visible{border-color:#ba83ff;box-shadow:0 0 0 3px #a84eff25;outline:none}
+.fx-arrow{display:inline-block;font-size:20px;transition:transform .3s}
+.fx-trigger[aria-expanded=true] .fx-arrow{transform:rotate(180deg)}
+.fx-choices{display:grid;gap:5px;margin-top:7px;padding:6px;border:1px solid #684594;border-radius:13px;background:#140e24;box-shadow:0 12px 30px #06030d44;transform-origin:top;animation:fxReveal .28s cubic-bezier(.22,1,.36,1)}
+.fx-choices[hidden]{display:none!important}
+.fx-choices button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 10px;border:1px solid transparent;border-radius:9px;color:#f6eeff;background:transparent;text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.fx-choices button:hover,.fx-choices button:focus-visible{background:#36234f;border-color:#7950b6;outline:none}
+.fx-choices button.chosen{background:linear-gradient(110deg,#6e31db,#9d42ed);color:#fff}
+@keyframes fxReveal{from{opacity:0;transform:translateY(-9px) scaleY(.93)}to{opacity:1;transform:none}}
+/* Sonne-Mond-Schalter animiert wie der Klicker-Reiter. */
+#thm.sw i{transition:transform .48s cubic-bezier(.25,1.4,.4,1)}
+@media(prefers-reduced-motion:reduce){.fx-choices,.fx-arrow{animation:none!important;transition:none!important}}
+
+/* Nur abgeholte Tageskarten sind gruen; nicht abgeholte nie. */
+.d-card.active:not(.claimed){opacity:.65;border:1px solid var(--line);box-shadow:none}
+.d-card.claimed{opacity:1;border:1px solid #22c875;background:rgba(34,200,117,.13);box-shadow:0 0 0 1px rgba(34,200,117,.15),0 0 15px rgba(34,200,117,.23);}
+:root[data-theme="light"] .d-card.claimed{background:#dbfbe9;border-color:#149c5a;box-shadow:0 0 0 1px #25b36b33,0 0 12px #22b46a35}
 </style>
 </head>
 <body>
-<canvas id="fx"></canvas>
-
-<!-- Wartungs-Sperrbildschirm -->
-<div id="maint-overlay" hidden>
-  <div class="maint-box">
-    <div style="display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:999px;background:rgba(255,46,85,.18);border:1px solid #ff2e55;color:#ff4d6d;font-weight:800;font-size:15px">
-      <span style="width:10px;height:10px;border-radius:50%;background:#ff2e55;box-shadow:0 0 8px #ff2e55"></span>
-      <span id="mBadgeText">Seite in Wartung</span>
-    </div>
-    <h1 id="mOverlayTitle">Wartungsarbeiten</h1>
-    <p id="mOverlayDesc">Das Spiel ist aktuell wegen Wartungsarbeiten nicht nutzbar. Bitte schau später noch einmal vorbei!</p>
+<div id="reloadSplash" role="status" aria-live="polite" aria-label="Spiel wird geladen">
+  <div class="splash-inner">
+    <div class="splash-logo" aria-hidden="true">✦</div>
+    <b>Spielesammlung</b>
+    <small>Deine Spiele werden geladen …</small>
+    <div class="splash-track"><div class="splash-progress"></div></div>
   </div>
 </div>
+<script>
+(function(){
+  const splash=document.getElementById('reloadSplash');
+  const finish=()=>{
+    if(!splash||splash.classList.contains('leaving'))return;
+    splash.classList.add('leaving');
+    splash.addEventListener('transitionend',()=>splash.remove(),{once:true});
+    setTimeout(()=>splash.remove(),650);
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){splash?.remove();return;}
+  // Animation bei F5, Neu-Laden und beim ersten Oeffnen.
+  if(document.readyState==='complete')setTimeout(finish,780);
+  else window.addEventListener('load',()=>setTimeout(finish,780),{once:true});
+  setTimeout(finish,1550); // Fallback, falls externe Dateien nicht laden.
+})();
+</script>
+
+<div id="gameNavBackdrop" hidden></div>
+<nav id="gameNav" hidden aria-label="Spiele-Auswahl">
+  <div class="nav-top"><b>Spiele-Auswahl</b><button id="gameNavClose" type="button" aria-label="Menü schließen">×</button></div>
+  <div class="nav-label">SPIELE</div>
+  <div class="nav-items">
+    <button type="button" data-select-game="klicker" class="nav-entry selected"><span>Klicker</span><small>OG</small></button>
+    <button type="button" data-select-game="ttt" class="nav-entry"><span>Tic Tac Toe</span><small>BOT & 2P</small></button>
+    <button type="button" data-select-game="reaction" class="nav-entry"><span>Reaktionstest</span><small>(BETA)</small></button>
+  </div>
+  <div class="nav-category">
+    <div class="nav-label">EINSTELLUNGEN</div>
+    <button type="button" id="gear" class="nav-entry" aria-label="Einstellungen anzeigen" aria-expanded="false" aria-controls="set"><span>⚙ Einstellungen</span><span aria-hidden="true">⌄</span></button>
+    <div class="nav-settings" id="set" hidden>
+      <label>Dein Name (freiwillig)<input id="iName" maxlength="20" placeholder="Spieler" autocomplete="off"></label>
+      <div class="fx-picker" id="fxPicker">
+        <span class="fx-label">Effekt beim Klicken</span>
+        <button type="button" id="fxTrigger" class="fx-trigger" aria-expanded="false" aria-controls="fxChoices" aria-haspopup="true"><span id="fxCurrent">Konfetti</span><span class="fx-arrow" aria-hidden="true">⌄</span></button>
+        <div id="fxChoices" class="fx-choices" hidden>
+          <button type="button" data-fx="konfetti">Konfetti</button>
+          <button type="button" data-fx="ringe">Energie-Ringe</button>
+          <button type="button" data-fx="sterne">Sternenregen</button>
+          <button type="button" data-fx="blitze">Neon-Blitze</button>
+        </div>
+        <select id="iFx" hidden aria-label="Klickeffekt"><option value="konfetti">Konfetti</option><option value="ringe">Energie-Ringe</option><option value="sterne">Sternenregen</option><option value="blitze">Neon-Blitze</option></select>
+      </div>
+      <button type="button" id="reset" class="nav-reset">Spielstand löschen</button>
+    </div>
+  </div>
+  <div class="nav-foot">Entwickelt von Florian</div>
+</nav>
+
+<canvas id="fx"></canvas>
 
 <!-- Lösch-Dialog -->
 <div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dT"><div class="dbox">
   <div class="dic">⚠️</div><h2 id="dT">Spielstand wirklich löschen?</h2>
   <p>Alle Funken, Upgrades, Erfolge und Wiedergeburten dieses Spielers gehen verloren. Das kann nicht rückgängig gemacht werden.</p>
   <div class="drow"><button id="dNo">Abbrechen</button><button id="dYes">Weiter</button></div>
-</div></div>
-
-<!-- Admin Panel Modal -->
-<div id="adminModal" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="admT"><div class="dbox left">
-  <div class="dic">🛠️</div>
-  <h2 id="admT" style="text-align:center">Admin-Panel</h2>
-  <p style="text-align:center;margin-bottom:12px">Änderungen werden live für alle Besucher gespeichert.</p>
-  
-  <div class="sync-pill">
-    <span>☁️ Cloud-Sync Status:</span>
-    <b id="cloudStatusText">Prüfe Verbindung...</b>
-  </div>
-
-  <div class="tog-row">
-    <div>
-      <b>Wartungsmodus aktivieren</b>
-      <small style="display:block;color:var(--mute)">Sperrt das Spiel für alle Besucher</small>
-    </div>
-    <input type="checkbox" id="admMaintToggle">
-  </div>
-
-  <label>Roter Banner-Text oben (z. B. Online · Version 1.0.5)
-    <input id="admBannerText" maxlength="45" placeholder="Online · Version 1.0.5">
-  </label>
-
-  <label>Wartungs-Überschrift (bei aktiver Wartung)
-    <input id="admTitleText" maxlength="40" placeholder="Wartungsarbeiten">
-  </label>
-
-  <label>Wartungs-Nachricht (bei aktiver Wartung)
-    <input id="admDescText" maxlength="140" placeholder="Das Spiel ist aktuell nicht nutzbar...">
-  </label>
-
-  <label>Versionsnummer unten (z. B. 1.0.5)
-    <input id="admVerText" maxlength="15" placeholder="1.0.5">
-  </label>
-
-  <div class="drow">
-    <button class="btn-sec" id="admClose">Abbrechen</button>
-    <button class="btn-primary" id="admSave" style="border-radius:999px">Für alle speichern</button>
-  </div>
 </div></div>
 
 <header>
@@ -223,32 +350,16 @@ input,select{-webkit-user-select:text;user-select:text}
       <span style="position:absolute;inset:0;border-radius:50%;background:#ff2e55;animation:sanfteWelle 2.8s infinite ease-out"></span>
       <span style="position:relative;width:10px;height:10px;border-radius:50%;background:#ff2e55;box-shadow:0 0 8px #ff2e55"></span>
     </span>
-    <span id="hdrStatusText">Online · Version 1.0.5</span>
+    <span id="hdrStatusText">Willkommen auf der Webseite </span>
   </div>
 
   <div class="ctl">
     <div class="sw" id="thm" role="group" aria-label="Design"><i></i><button data-m="light" aria-label="Hell">☀️</button><button data-m="dark" aria-label="Dunkel">🌙</button></div>
-    <button class="ico" id="gear" aria-label="Einstellungen" aria-expanded="false">⚙️</button>
-  </div>
-  <div class="pop" id="set" hidden>
-    <label>Dein Name (freiwillig)<input id="iName" maxlength="20" placeholder="Spieler" autocomplete="off"></label>
-    <label>Effekt beim Klicken
-      <select id="iFx"><option value="funken">Funken</option><option value="konfetti">Konfetti</option><option value="ringe">Energie-Ringe</option></select>
-    </label>
-    
-    <div class="admin-box">
-      <b style="display:block;font-size:14px;margin-bottom:6px">🔒 Admin-Panel</b>
-      <div style="display:flex;gap:6px">
-        <input type="password" id="adminPwInput" placeholder="Passwort eingeben...">
-        <button type="button" id="adminUnlockBtn" class="btn-primary" style="width:auto;padding:0 14px">Öffnen</button>
-      </div>
-    </div>
-
-    <button id="reset">Spielstand löschen</button>
+    <button type="button" class="game-open" id="gameOpen" aria-label="Spiele öffnen" aria-controls="gameNav" aria-expanded="false"><span class="bars"><i></i><i></i><i></i></span></button>
   </div>
 </header>
 
-<main>
+<main id="originalGame">
   <section class="card stats" aria-label="Statistik">
     <div><span class="mute">Pro Klick</span><b id="sPow"></b></div>
     <div><span class="mute">Pro Sekunde</span><b id="sAps"></b></div>
@@ -287,85 +398,41 @@ input,select{-webkit-user-select:text;user-select:text}
     <div class="pane" id="p-ac" hidden></div>
   </section>
 </main>
-<footer class="ver" id="footerVer">Klicker · Version 1.0.5 · Entwickelt von Florian ·</footer>
 
-<!-- Firebase SDK für globale Echtzeit-Synchronisation der Admin-Einstellungen -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-  import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+<main id="otherGames" hidden>
+  <div class="mini-hero"><span class="eyebrow">DEINE SPIELESAMMLUNG</span><h1 id="otherTitle">Tic Tac Toe</h1><p id="otherSubtitle">Spiele gegen die KI oder mit einem Freund.</p></div>
+  <section id="ticGame" class="mini-content" hidden>
+    <button type="button" id="tttOptionsToggle" class="options-button" aria-expanded="false" aria-controls="tttOptionsContent"><span class="settings-sym">⚙</span><span><strong>Spieloptionen</strong><small id="tttOptionsSummary">3×3 · Gegen KI · Mittel</small></span><b class="chevr">⌄</b></button>
+    <div id="tttOptionsContent" class="options-collapse" aria-hidden="true" inert><div class="options-inner">
+      <div class="opt-row"><strong>Spielmodus</strong><div class="mini-segment"><button type="button" class="active" data-ttt-mode="ai">Gegen KI</button><button type="button" data-ttt-mode="duo">2 Spieler</button></div></div>
+      <div id="tttDifficultyWrap" class="option-box"><label>Schwierigkeitsgrad der KI <small id="tttDifficultyDesc">Die KI erkennt direkte Gewinnchancen.</small></label><div class="mini-segment"><button type="button" data-ai-level="easy">Leicht</button><button type="button" class="active" data-ai-level="normal">Mittel</button><button type="button" data-ai-level="hard">Schwer</button></div></div>
+      <div class="option-box"><label>Spielfeldgröße <small id="winningRule">3 Zeichen in einer Reihe gewinnen.</small></label><div class="mini-segment"><button type="button" class="active" data-board-size="3">3×3</button><button type="button" data-board-size="4">4×4</button><button type="button" data-board-size="5">5×5</button></div></div>
+    </div></div>
+    <div id="tttStatus" class="ttt-status" role="status" aria-live="polite">Du beginnst mit X.</div>
+    <div id="tttBoard" class="ttt-board" role="group" aria-label="Tic Tac Toe Spielfeld"></div>
+    <div class="game-scores"><div><small id="tttXName">DU (X)</small><b id="tttXScore">0</b></div><div><small>UNENTSCHIEDEN</small><b id="tttDrawScore">0</b></div><div><small id="tttOName">KI (O)</small><b id="tttOScore">0</b></div></div>
+    <div class="mini-actions"><button type="button" class="mini-cta" id="tttRestart">↻ Neue Runde</button><button type="button" class="mini-cta outline" id="tttResetScores">Punkte zurücksetzen</button></div>
+    <p class="hint">X beginnt jede Runde. Größe und Schwierigkeit kannst du unter Spieloptionen ändern.</p>
+  </section>
+  <section id="reactionGame" class="mini-content" hidden>
+    <p class="react-intro">Warte auf <b>Grün</b> und tippe dann möglichst schnell auf die Fläche. Nicht zu früh drücken!</p>
+    <div class="game-scores"><div><small>BESTZEIT</small><b id="reactionBest">–</b></div><div><small>LETZTE ZEIT</small><b id="reactionLast">–</b></div><div><small>VERSUCHE</small><b id="reactionCount">0</b></div></div>
+    <button type="button" id="reactionSurface" class="reaction-field idle" aria-live="polite"><span id="reactionSymbol" class="react-symbol">⚡</span><b id="reactionHeading">Reaktion testen</b><small id="reactionDetail">Hier klicken oder tippen</small></button>
+    <div class="react-note" id="reactionFeedback" aria-live="polite">Starte einen Versuch und schlage deine Bestzeit!</div>
+    <div class="score-history"><b>Deine letzten 5 Ergebnisse</b><div id="reactionHistory"></div></div>
+    <div class="mini-actions"><button type="button" id="reactionRestart" class="mini-cta">↻ Nochmal spielen</button><button type="button" class="mini-cta outline" id="reactionReset">Bestzeit zurücksetzen</button></div>
+    <p class="hint">Die Zeiten werden in Millisekunden gemessen.</p>
+  </section>
+</main>
 
-  // =========================================================================
-  // HIER DEINE FIREBASE DATEN EINTRAGEN (kostenlos unter console.firebase.google.com):
-  // =========================================================================
-  const firebaseConfig = {
-    apiKey: "DEIN_API_KEY",
-    authDomain: "DEIN_PROJEKT.firebaseapp.com",
-    databaseURL: "https://DEIN_PROJEKT-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "DEIN_PROJEKT",
-    storageBucket: "DEIN_PROJEKT.appspot.com",
-    messagingSenderId: "DEINE_SENDER_ID",
-    appId: "DEINE_APP_ID"
-  };
-
-  const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("DEIN_API_KEY");
-  const statusEl = document.getElementById("cloudStatusText");
-
-  if (isConfigured) {
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getDatabase(app);
-      const adminRef = ref(db, "klicker_global_settings");
-
-      if (statusEl) {
-        statusEl.textContent = "🟢 Verbunden (Live für alle)";
-        statusEl.style.color = "#2ecc71";
-      }
-
-      // Hört in Echtzeit auf Änderungen für ALLE Besucher auf ALLEN Geräten
-      onValue(adminRef, (snapshot) => {
-        const data = snapshot.val();
-        if (data && window.applyGlobalAdminConfig) {
-          window.applyGlobalAdminConfig(data);
-        }
-      }, (err) => {
-        console.error("Firebase Lesefehler:", err);
-        if (statusEl) {
-          statusEl.textContent = "🔴 Lesefehler (Regeln prüfen)";
-          statusEl.style.color = "#ff4d6d";
-        }
-      });
-
-      // Speicher-Funktion für das Admin-Panel bereitstellen
-      window.pushGlobalAdminConfig = async (cfg) => {
-        await set(adminRef, cfg);
-      };
-    } catch (e) {
-      console.error("Firebase Init Fehler:", e);
-      if (statusEl) {
-        statusEl.textContent = "🔴 Verbindungsfehler";
-        statusEl.style.color = "#ff4d6d";
-      }
-    }
-  } else {
-    if (statusEl) {
-      statusEl.textContent = "⚠️ Lokal (Firebase-Key fehlt)";
-      statusEl.style.color = "#f39c12";
-    }
-  }
-</script>
+<footer class="ver" id="footerVer">Klicker · Version 1.2.4 · Entwickelt von Florian ·</footer>
 
 <script>
-const ADMIN_PW = "florian123";
 
 const $=s=>document.querySelector(s);
 const DEF={
-  n:0,lv:[0,0,0,0,0,0,0,0,0,0],rb:0,clicks:0,ac:[],
-  player:"Spieler",emo:"✨",cur:"Funken",hue:280,fx:"funken",theme:"",
-  maint:false,
-  bannerText:"Online · Version 1.0.5",
-  maintTitle:"Wartungsarbeiten",
-  maintDesc:"Das Spiel ist aktuell wegen Wartungsarbeiten nicht nutzbar. Bitte schau später noch einmal vorbei!",
-  version:"1.0.5",
+  n:0,lv:[0,0,0,0,0,0,0,0,0,0,0,0,0],rb:0,clicks:0,ac:[],
+  player:"Spieler",emo:"✨",cur:"Funken",hue:280,fx:"konfetti",theme:"",
   dailyDay:0,dailyTotal:0,lastDaily:0
 };
 let S={...DEF};
@@ -380,7 +447,10 @@ const U=[
   {name:"Funkenmine",desc:"+75 pro Sekunde",base:280000,g:2.6,req:1,max:30},
   {name:"Kristallkern",desc:"+50 % auf alles",base:2200000,g:4.2,req:2,max:10},
   {name:"Sternenschmiede",desc:"+800 pro Sekunde",base:15000000,g:2.8,req:4,max:25},
-  {name:"Supernova",desc:"+600 pro Klick",base:120000000,g:3.0,req:5,max:20}
+  {name:"Supernova",desc:"+600 pro Klick",base:120000000,g:3.0,req:5,max:20},
+  {name:"Turbo-Finger",desc:"+3 pro Klick",base:1100,g:2.35,max:35},
+  {name:"Funken-Bohrer",desc:"+20 pro Sekunde",base:42000,g:2.45,max:35},
+  {name:"Aurora-Verstaerker",desc:"+15 % auf alles",base:195000,g:2.9,req:1,max:20}
 ];
 
 const DAILY_REWARDS=[
@@ -407,18 +477,21 @@ const A=[
   ["🔁","Wiederkehrer","3 Wiedergeburten",()=>S.rb>=3],
   ["👑","Meister","5 Wiedergeburten",()=>S.rb>=5],
   ["💥","Supernova!","Supernova kaufen",()=>S.lv[9]>=1],
+  ["⚡","Turbostart","Turbo-Finger auf Stufe 5",()=>S.lv[10]>=5],
+  ["⛏️","Bohrmeister","Funken-Bohrer auf Stufe 5",()=>S.lv[11]>=5],
+  ["🌌","Polarlicht","Aurora-Verstaerker freigeschaltet",()=>S.lv[12]>=1],
   ["🛒","Sammler","Alle Upgrades mindestens Stufe 1",()=>S.lv.every(v=>v>=1)]
 ];
 
 const cost=i=>Math.floor(U[i].base*Math.pow(U[i].g,S.lv[i]));
 const maxed=i=>U[i].max&&S.lv[i]>=U[i].max;
 
-const RB=[350000, 2200000, 14000000, 85000000, 500000000];
-const rbCost=()=>S.rb<RB.length ? RB[S.rb] : Math.floor(RB[RB.length-1]*Math.pow(4.5, S.rb-RB.length+1));
+const RB=[200000, 1350000, 8500000, 53000000, 325000000];
+const rbCost=()=>S.rb<RB.length ? RB[S.rb] : Math.floor(RB[RB.length-1]*Math.pow(4.3, S.rb-RB.length+1));
 const rbF=()=>1+.12*S.rb;
-const mult=()=>(1+.25*S.lv[2]+.50*S.lv[7])*rbF();
-const power=()=>(1+S.lv[0]+18*S.lv[5]+600*S.lv[9])*mult();
-const aps=()=>(S.lv[1]+6*S.lv[4]+75*S.lv[6]+800*S.lv[8])*mult();
+const mult=()=>(1+.25*S.lv[2]+.50*S.lv[7]+.15*S.lv[12])*rbF();
+const power=()=>(1+S.lv[0]+18*S.lv[5]+600*S.lv[9]+3*S.lv[10])*mult();
+const aps=()=>(S.lv[1]+6*S.lv[4]+75*S.lv[6]+800*S.lv[8]+20*S.lv[11])*mult();
 
 const fmt=v=>{
   if(v<1e6)return Math.floor(v).toLocaleString("de-DE");
@@ -442,7 +515,6 @@ function pick(b){
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b)});
 addEventListener("resize",()=>moveInd(document.querySelector(".tabs .on")));
 $("#p-up").addEventListener("click",e=>{
-  if(S.maint)return;
   const b=e.target.closest(".up");if(!b)return;
   const i=+b.dataset.i;if(S.rb<(U[i].req||0)||maxed(i)||S.n<cost(i))return;
   S.n-=cost(i);S.lv[i]++;
@@ -451,7 +523,7 @@ $("#p-up").addEventListener("click",e=>{
   render();
 });
 $("#rbBtn").onclick=()=>{
-  if(S.maint||S.n<rbCost())return;
+  if(S.n<rbCost())return;
   S.n=0;S.lv=DEF.lv.slice();S.rb++;
   burst(innerWidth/2,innerHeight/2,50);toast("♻️ Wiedergeburt "+S.rb+" geschafft");
   render();
@@ -477,8 +549,11 @@ function renderDaily(){
     btn.textContent="✅ Heute bereits abgeholt (Morgen wieder)";
   }
   const renderCard=(rew,idx)=>{
-    const isCurrent=idx===S.dailyDay&&ok;
-    const isDone=idx<S.dailyDay||(idx===S.dailyDay&&!ok);
+    // Gruen bedeutet wirklich abgeholt, nicht nur als naechstes verfuegbar.
+    const total=Math.max(0,Math.floor(Number(S.dailyTotal)||0));
+    const completed=total===0?0:((total-1)%DAILY_REWARDS.length)+1;
+    const isCurrent=false;
+    const isDone=idx<completed;
     return `<div class="d-card ${isCurrent?'active':''} ${isDone?'claimed':''}">
       <small>Tag ${idx+1}</small>
       <div class="d-ico">${rew.ico}</div>
@@ -489,7 +564,7 @@ function renderDaily(){
   $("#dyGridBot").innerHTML=DAILY_REWARDS.slice(4,7).map((r,i)=>renderCard(r,i+4)).join("");
 }
 $("#dyClaimBtn").onclick=()=>{
-  if(S.maint||!canClaimDaily())return;
+  if(!canClaimDaily())return;
   const rew=DAILY_REWARDS[S.dailyDay];
   if(rew.type==="sparks"){S.n+=rew.val;}
   else if(rew.type==="up"){if(!maxed(rew.idx)) S.lv[rew.idx]++;else S.n+=cost(rew.idx);}
@@ -501,127 +576,64 @@ $("#dyClaimBtn").onclick=()=>{
   render();save();
 };
 
-/* Admin-Panel & Globale Synchronisation */
-function applyMaintAndMeta(){
-  const active = !!S.maint;
-  $("#maint-overlay").hidden = !active;
-  const banner = S.bannerText || "Online · Version 1.0.5";
-  const ver = S.version || "1.0.5";
-  
-  $("#hdrStatusText").textContent = banner;
-  $("#mBadgeText").textContent = active ? banner : "Seite in Wartung";
-  $("#mOverlayTitle").textContent = S.maintTitle || "Wartungsarbeiten";
-  $("#mOverlayDesc").textContent = S.maintDesc || "Das Spiel ist aktuell wegen Wartungsarbeiten nicht nutzbar.";
-  $("#footerVer").textContent = "Klicker · Version " + ver + " · Entwickelt von Florian ·";
-}
-
-// Wird von Firebase in Echtzeit aufgerufen, sobald sich auf dem Server etwas ändert
-window.applyGlobalAdminConfig = (data) => {
-  if(typeof data.maint === "boolean") S.maint = data.maint;
-  if(typeof data.bannerText === "string") S.bannerText = data.bannerText;
-  if(typeof data.maintTitle === "string") S.maintTitle = data.maintTitle;
-  if(typeof data.maintDesc === "string") S.maintDesc = data.maintDesc;
-  if(typeof data.version === "string") S.version = data.version;
-  applyMaintAndMeta();
-  save();
-};
-
-// Synchronisiert auch sofort zwischen mehreren offenen Tabs auf demselben Gerät
-const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("klicker_admin_sync") : null;
-if(bc){
-  bc.onmessage = (ev) => {
-    if(ev.data) window.applyGlobalAdminConfig(ev.data);
-  };
-}
-addEventListener("storage", (e) => {
-  if(e.key === KEY && e.newValue){
-    try{
-      const parsed = JSON.parse(e.newValue);
-      window.applyGlobalAdminConfig(parsed);
-    }catch(err){}
-  }
-});
-
-$("#adminUnlockBtn").onclick=()=>{
-  const val=$("#adminPwInput").value;
-  if(val===ADMIN_PW){
-    $("#adminPwInput").value="";
-    $("#set").hidden=true;
-    $("#gear").setAttribute("aria-expanded","false");
-    
-    $("#admMaintToggle").checked = !!S.maint;
-    $("#admBannerText").value = S.bannerText || "Online · Version 1.0.5";
-    $("#admTitleText").value = S.maintTitle || "Wartungsarbeiten";
-    $("#admDescText").value = S.maintDesc || "";
-    $("#admVerText").value = S.version || "1.0.5";
-    
-    $("#adminModal").hidden=false;
-  }else{
-    toast("❌ Falsches Passwort!");
-  }
-};
-
-$("#admClose").onclick=()=>{$("#adminModal").hidden=true};
-$("#admSave").onclick=async ()=>{
-  const newCfg = {
-    maint: $("#admMaintToggle").checked,
-    bannerText: $("#admBannerText").value.trim() || "Online · Version 1.0.5",
-    maintTitle: $("#admTitleText").value.trim() || "Wartungsarbeiten",
-    maintDesc: $("#admDescText").value.trim() || "Das Spiel ist aktuell nicht nutzbar.",
-    version: $("#admVerText").value.trim() || "1.0.5"
-  };
-
-  Object.assign(S, newCfg);
-  applyMaintAndMeta();
-  save();
-  if(bc) bc.postMessage(newCfg);
-
-  $("#adminModal").hidden=true;
-
-  if(window.pushGlobalAdminConfig){
-    try{
-      await window.pushGlobalAdminConfig(newCfg);
-      toast(S.maint ? "🔴 Wartungsmodus für ALLE aktiviert!" : "🌍 Live für ALLE Besucher gespeichert!");
-    }catch(err){
-      console.error(err);
-      toast("⚠️ Lokal gespeichert, aber Cloud-Fehler!");
-    }
-  }else{
-    toast(S.maint ? "🔴 Wartungsmodus lokal aktiviert" : "✅ Lokal gespeichert (Cloud noch nicht verknüpft)");
-  }
-};
-
+/* Fester Begrüßungstext, ohne Serververbindung oder Verwaltungsbereich. */
+$("#hdrStatusText").textContent="Willkommen auf der Webseite. NEW Version 1.2.4";
 /* Einstellungen, Profil, Design & Schließen bei Klick außerhalb */
 const iFx=$("#iFx");
 function fields(){
-  S.lv=[...S.lv,...DEF.lv].slice(0,10);
+  S.lv=[...S.lv,...DEF.lv].slice(0,U.length);
   S.ac=[...S.ac];
-  if(S.fx==="emoji")S.fx="funken";
+  if(!["konfetti","ringe","sterne","blitze"].includes(S.fx))S.fx="konfetti";
   iFx.value=S.fx;
+  syncFxPicker();
   const nm=$("#iName");
   if(nm)nm.value=S.player===DEF.player?"":S.player;
-  applyMaintAndMeta();
+
 }
-iFx.onchange=()=>{S.fx=iFx.value;save()};
+const fxPicker=$("#fxPicker"), fxChoices=$("#fxChoices"),fxTrigger=$("#fxTrigger");
+const fxNames={konfetti:"Konfetti",ringe:"Energie-Ringe",sterne:"Sternenregen",blitze:"Neon-Blitze"};
+function syncFxPicker(){
+  $("#fxCurrent").textContent=fxNames[S.fx]||fxNames.konfetti;
+  fxChoices.querySelectorAll('[data-fx]').forEach(b=>b.classList.toggle('chosen',b.dataset.fx===S.fx));
+}
+function closeFxPicker(){fxChoices.hidden=true;fxTrigger.setAttribute('aria-expanded','false');}
+fxTrigger.addEventListener('click',()=>{const opening=fxChoices.hidden;fxChoices.hidden=!opening;fxTrigger.setAttribute('aria-expanded',String(opening));});
+fxChoices.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;iFx.value=b.dataset.fx;iFx.dispatchEvent(new Event('change',{bubbles:true}));closeFxPicker();fxTrigger.focus();});
+document.addEventListener('pointerdown',e=>{if(!fxPicker.contains(e.target))closeFxPicker();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFxPicker();});
+iFx.onchange=()=>{S.fx=iFx.value;syncFxPicker();save()};
+let settingsAnimation=null;
+function toggleAnimatedSettings(open){
+  const panel=$("#set"),toggle=$("#gear");
+  if(settingsAnimation){settingsAnimation.cancel();settingsAnimation=null;}
+  const start=panel.hidden?0:panel.getBoundingClientRect().height;
+  if(open)panel.hidden=false;
+  toggle.setAttribute("aria-expanded",String(open));
+  const end=open?panel.scrollHeight:0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){panel.hidden=!open;return;}
+  settingsAnimation=panel.animate(
+    [{height:start+'px',opacity:open?0:1,transform:open?'translateY(-9px)':'translateY(0)'},
+     {height:end+'px',opacity:open?1:0,transform:open?'translateY(0)':'translateY(-9px)'}],
+    {duration:340,easing:'cubic-bezier(.22,1,.36,1)'}
+  );
+  const current=settingsAnimation;
+  current.onfinish=()=>{if(settingsAnimation===current){panel.hidden=!open;settingsAnimation=null;}};
+}
 $("#gear").onclick=(e)=>{
   e.stopPropagation();
-  const p=$("#set");
-  p.hidden=!p.hidden;
-  $("#gear").setAttribute("aria-expanded",!p.hidden);
+  toggleAnimatedSettings($("#gear").getAttribute("aria-expanded")!=="true");
 };
 
 document.addEventListener("pointerdown",e=>{
   const p=$("#set"), g=$("#gear");
-  if(!p.hidden && !p.contains(e.target) && !g.contains(e.target)){
-    p.hidden=true;
-    g.setAttribute("aria-expanded","false");
+  if(g.getAttribute("aria-expanded")==="true" && !p.contains(e.target) && !g.contains(e.target)){
+    toggleAnimatedSettings(false);
   }
 });
 
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     $("#dlg").hidden=true;
-    $("#adminModal").hidden=true;
     $("#set").hidden=true;
     $("#gear").setAttribute("aria-expanded","false");
   }
@@ -641,14 +653,23 @@ mq.addEventListener("change",()=>{if(!S.theme)look()});
 $("#thm").addEventListener("click",e=>{
   const b=e.target.closest("button");
   if(!b)return;
+  // Farbumschaltung sofort, trotzdem gleitet der Sonne-Mond-Indikator.
+  const wasDark=isDark();
+  const toDark=b.dataset.m==='dark';
+  document.documentElement.classList.add('theme-snap');
   S.theme=b.dataset.m;
-  look();
-  save();
+  look();save();
+  const indicator=$("#thm i");
+  if(wasDark!==toDark&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    indicator.getAnimations().forEach(a=>a.cancel());
+    indicator.animate([{transform:wasDark?'translateX(40px)':'translateX(0)'},{transform:toDark?'translateX(40px)':'translateX(0)'}],{duration:480,easing:'cubic-bezier(.25,1.4,.4,1)'});
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('theme-snap')));
 });
-$("#reset").onclick=()=>{$("#set").hidden=true;$("#gear").setAttribute("aria-expanded","false");$("#dlg").hidden=false;$("#dNo").focus()};
+$("#reset").onclick=()=>{$("#set").hidden=true;$("#gear").setAttribute("aria-expanded","false");if(window.closeGames)window.closeGames();$("#dlg").hidden=false;$("#dNo").focus()};
 $("#dNo").onclick=()=>{$("#dlg").hidden=true};
 $("#dYes").onclick=()=>{
-  S={...DEF,player:S.player,theme:S.theme,maint:S.maint,bannerText:S.bannerText,maintTitle:S.maintTitle,maintDesc:S.maintDesc,version:S.version};
+  S={...DEF,player:S.player,theme:S.theme};
   fields();look();render();save();
   $("#dlg").hidden=true;toast("Spielstand gelöscht");
 };
@@ -667,8 +688,10 @@ function burst(x,y,n){
   }
   for(let i=0;i<n;i++){
     const a=rnd(0,6.283),v=rnd(2.5,7.5);
-    if(S.fx==="konfetti")P.push({t:"k",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3.5,g:.18,w:rnd(5,9),h:rnd(3,6),a:rnd(0,6),va:rnd(-.25,.25),c:col(),l:1,d:.018});
-    else P.push({t:"c",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.12,s:rnd(2.5,5),c:col(),l:1,d:.025});
+    if(S.fx==="sterne")P.push({t:"star",x,y,vx:Math.cos(a)*v*.53,vy:Math.sin(a)*v*.53-1.5,g:.035,s:rnd(11,21),a:rnd(0,6),va:rnd(-.13,.13),c:col(),l:1,d:.018});
+    else if(S.fx==="blitze")P.push({t:"bolt",x,y,vx:Math.cos(a)*v*.92,vy:Math.sin(a)*v*.92,g:.01,s:rnd(13,29),a:a,c:col(),l:1,d:.045});
+    else P.push({t:"k",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3.5,g:.18,w:rnd(5,9),h:rnd(3,6),a:rnd(0,6),va:rnd(-.25,.25),c:col(),l:1,d:.018});
+    
   }
 }
 function loop(){
@@ -680,8 +703,9 @@ function loop(){
       ctx.globalAlpha=p.l;
       if(p.t==="r"){p.r+=p.vr;ctx.strokeStyle=p.c;ctx.lineWidth=4*p.l;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.stroke();continue}
       p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;
-      if(p.t==="c"){ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s*p.l+1,0,6.283);ctx.fill()}
-      else if(p.t==="k"){p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}
+      if(p.t==="k"){p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}
+      else if(p.t==="star"){p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.shadowBlur=9;ctx.shadowColor=p.c;ctx.font=`bold ${p.s}px system-ui`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("✦",0,0);ctx.restore()}
+      else if(p.t==="bolt"){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.strokeStyle=p.c;ctx.lineWidth=2.5*p.l;ctx.lineJoin="round";ctx.shadowBlur=13;ctx.shadowColor=p.c;ctx.beginPath();ctx.moveTo(0,-p.s*.55);ctx.lineTo(-p.s*.22,-p.s*.02);ctx.lineTo(p.s*.07,0);ctx.lineTo(-p.s*.13,p.s*.55);ctx.stroke();ctx.restore()}
     }
     ctx.globalAlpha=1;
   }
@@ -692,16 +716,28 @@ requestAnimationFrame(loop);
 /* Anti-Autoklicker & 1-Finger-Schutz */
 const big=$("#big");
 let combo=0, last=0, activePointer=null, clickTimes=[], warnCooldown=0, floatCount=0;
+// Touchscreen: all currently held touches are counted, even outside the Clicker button.
+const activeTouches=new Set();
+let touchCandidate=null;
+document.addEventListener('pointerdown',e=>{
+  if(e.isTrusted&&e.pointerType==='touch'){
+    activeTouches.add(e.pointerId);
+    if(activeTouches.size>1&&touchCandidate)touchCandidate.invalid=true;
+  }
+},true);
+const releaseTouch=e=>{activeTouches.delete(e.pointerId);if(e.pointerId===activePointer)activePointer=null;};
+document.addEventListener('pointerup',releaseTouch,true);
+document.addEventListener('pointercancel',releaseTouch,true);
+
 
 function hit(x,y){
-  if(S.maint)return;
   const now=performance.now();
   
-  if(now-last < 55) return;
+  if(now-last < 70) return;
   
   clickTimes.push(now);
   while(clickTimes.length > 0 && now - clickTimes[0] > 1000){clickTimes.shift();}
-  if(clickTimes.length > 15){
+  if(clickTimes.length > 12){
     if(now - warnCooldown > 2500){
       toast("⚠️ Zu schnell! Kein Autoklicker erlaubt.");
       warnCooldown = now;
@@ -737,7 +773,7 @@ function hit(x,y){
 big.addEventListener("pointerdown",e=>{
   e.preventDefault();
   if(!e.isTrusted) return;
-  if(activePointer !== null){
+  if(activePointer !== null || (e.pointerType==='touch' && activeTouches.size>1)){
     const now=performance.now();
     if(now - warnCooldown > 2500){
       toast("☝️ Bitte nur mit einem Finger spielen!");
@@ -746,13 +782,25 @@ big.addEventListener("pointerdown",e=>{
     return;
   }
   activePointer = e.pointerId;
+  if(e.pointerType==='touch'){
+    // Nur nach dem Finger-Loslassen werten: zweiter Finger macht BEIDE Beruehrungen ungueltig.
+    touchCandidate={id:e.pointerId,x:e.clientX,y:e.clientY,invalid:activeTouches.size!==1};
+    try{big.setPointerCapture(e.pointerId);}catch(err){}
+    return;
+  }
   hit(e.clientX, e.clientY);
 });
 
 const clearPointer = e => {if(e.pointerId === activePointer) activePointer = null;};
-big.addEventListener("pointerup", clearPointer);
-big.addEventListener("pointercancel", clearPointer);
-big.addEventListener("pointerleave", clearPointer);
+big.addEventListener("pointerup", e => {
+  if(e.pointerType==='touch'&&touchCandidate&&touchCandidate.id===e.pointerId){
+    const t=touchCandidate;touchCandidate=null;
+    if(!t.invalid&&e.isTrusted&&Math.hypot(e.clientX-t.x,e.clientY-t.y)<34)hit(e.clientX,e.clientY);
+  }
+  clearPointer(e);
+});
+big.addEventListener("pointercancel", e => {touchCandidate=null;clearPointer(e);});
+/* pointerleave darf den Finger nicht vor pointerup freigeben. */
 
 big.addEventListener("keydown",e=>{if(e.repeat) e.preventDefault();});
 big.addEventListener("click",e=>{
@@ -785,7 +833,7 @@ function render(){
   });
   renderDaily();
 }
-setInterval(()=>{if(!S.maint&&aps()>0){S.n+=aps()/10;render()}},100);
+setInterval(()=>{if(aps()>0){S.n+=aps()/10;render()}},100);
 setInterval(save,2000);addEventListener("pagehide",save);
 const KEY="klick-schmiede-v6";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -801,5 +849,130 @@ loadGame();
 setTimeout(()=>pick(document.querySelector(".tabs button")),50);
 addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 </script>
+
+<script>
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id);
+  const nav=el('gameNav'),backdrop=el('gameNavBackdrop'),trigger=el('gameOpen');
+  const names={klicker:'Klicker',ttt:'Tic Tac Toe',reaction:'Reaktionstest'};
+  let current='klicker';
+  let navTimer=0;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  function closeGames(){
+    clearTimeout(navTimer);
+    trigger.setAttribute('aria-expanded','false');
+    el('gear').setAttribute('aria-expanded','false');
+    el('set').hidden=true;
+    nav.classList.remove('nav-visible');backdrop.classList.remove('nav-visible');
+    const done=()=>{nav.hidden=true;backdrop.hidden=true;document.body.classList.remove('menu-open');};
+    if(reducedMotion.matches)done();else navTimer=setTimeout(done,410);
+  }
+  window.closeGames=closeGames;
+  function showGames(){
+    clearTimeout(navTimer);
+    nav.hidden=false;backdrop.hidden=false;
+    document.body.classList.add('menu-open');
+    trigger.setAttribute('aria-expanded','true');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{nav.classList.add('nav-visible');backdrop.classList.add('nav-visible');}));
+    el('gameNavClose').focus();
+  }
+  trigger.addEventListener('click',()=>trigger.getAttribute('aria-expanded')==='true'?closeGames():showGames());
+  el('gameNavClose').addEventListener('click',closeGames);
+  backdrop.addEventListener('click',closeGames);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden)closeGames();});
+  function selectGame(game){
+    if(!Object.prototype.hasOwnProperty.call(names,game))return;
+    if(current==='reaction'&&game!=='reaction')cancelReaction();
+    current=game;
+    el('originalGame').hidden=game!=='klicker';el('otherGames').hidden=game==='klicker';
+    el('ticGame').hidden=game!=='ttt';el('reactionGame').hidden=game!=='reaction';
+    if(game!=='klicker'){
+      el('otherTitle').textContent=names[game];
+      el('otherSubtitle').textContent=game==='ttt'?'Spiele gegen die KI oder mit einem Freund.':'Fordere deine Reflexe heraus und knacke deinen Rekord.';
+    }
+    nav.querySelectorAll('[data-select-game]').forEach(x=>x.classList.toggle('selected',x.dataset.selectGame===game));
+    document.title=game==='klicker'?'Klicker':'Klicker · '+names[game];closeGames();window.scrollTo(0,0);
+  }
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-select-game]');if(b)selectGame(b.dataset.selectGame);});
+  // LocalStorage names remain the same across upgraded versions.
+  const STORE='klicker-minigames-v1';
+  const blank=()=>({aiLevel:'normal',boardSize:3,scores:{ai:{x:0,o:0,draw:0},duo:{x:0,o:0,draw:0}},sizeScores:{4:{ai:{x:0,o:0,draw:0},duo:{x:0,o:0,draw:0}},5:{ai:{x:0,o:0,draw:0},duo:{x:0,o:0,draw:0}}},reaction:{best:null,last:null,count:0,history:[]}});
+  const data=blank();
+  try{
+    const old=JSON.parse(localStorage.getItem(STORE)||'null');
+    if(old&&typeof old==='object'){
+      if(['easy','normal','hard'].includes(old.aiLevel))data.aiLevel=old.aiLevel;
+      if([3,4,5].includes(old.boardSize))data.boardSize=old.boardSize;
+      const keys=['x','o','draw'];
+      for(const m of ['ai','duo'])for(const k of keys){const v=old.scores?.[m]?.[k];if(Number.isSafeInteger(v)&&v>=0)data.scores[m][k]=v;}
+      for(const n of [4,5])for(const m of ['ai','duo'])for(const k of keys){const v=old.sizeScores?.[n]?.[m]?.[k];if(Number.isSafeInteger(v)&&v>=0)data.sizeScores[n][m][k]=v;}
+      if(old.reaction){for(const k of ['best','last']){const v=old.reaction[k];if(Number.isFinite(v)&&v>=0)data.reaction[k]=v;}if(Array.isArray(old.reaction.history))data.reaction.history=old.reaction.history.filter(x=>Number.isFinite(x)&&x>=0).slice(0,5);data.reaction.count=Number.isSafeInteger(old.reaction.count)?Math.max(0,old.reaction.count):data.reaction.history.length;}
+    }
+  }catch(e){}
+  const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){}};
+  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const boardHost=el('tttBoard');
+  let size=data.boardSize,mode='ai',turn='X',board=[],finished=false,thinking=false,aiTimer=null,lines=[];
+  const need=()=>size;
+  const lineSet=()=>{const arr=[];for(let r=0;r<size;r++)for(let c=0;c<size;c++)for(const [dy,dx] of [[0,1],[1,0],[1,1],[1,-1]]){if(r+dy*(need()-1)<0||r+dy*(need()-1)>=size||c+dx*(need()-1)<0||c+dx*(need()-1)>=size)continue;arr.push(Array.from({length:need()},(_,k)=>(r+k*dy)*size+c+k*dx));}return arr;};
+  const outcome=b=>{for(const a of lines)if(b[a[0]]&&a.every(i=>b[a[0]]===b[i]))return {who:b[a[0]],line:a};return b.every(Boolean)?{who:'draw',line:[]}:null;};
+  const free=()=>board.map((x,i)=>x?-1:i).filter(i=>i>=0);
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  function oneMove(who){for(const i of free()){board[i]=who;const win=outcome(board);board[i]='';if(win?.who===who)return i;}return -1;}
+  function minimax(who,depth,alpha=-Infinity,beta=Infinity){const win=outcome(board);if(win)return {score:win.who==='O'?10-depth:win.who==='X'?depth-10:0,index:-1};let best=who==='O'?-Infinity:Infinity,idx=-1;for(const i of [4,0,2,6,8,1,3,5,7]){if(board[i])continue;board[i]=who;const rank=minimax(who==='O'?'X':'O',depth+1,alpha,beta).score;board[i]='';if(who==='O'&&rank>best||who==='X'&&rank<best){best=rank;idx=i;}if(who==='O')alpha=Math.max(alpha,best);else beta=Math.min(beta,best);if(alpha>=beta)break;}return {score:best,index:idx};}
+  function rankBoard(){const winner=outcome(board);if(winner?.who==='O')return 100000;if(winner?.who==='X')return -100000;if(winner?.who==='draw')return 0;let sum=0;for(const a of lines){let o=0,x=0;for(const i of a){if(board[i]==='O')o++;if(board[i]==='X')x++;}if(o&&x)continue;if(o)sum+=(o===need()-1?75:Math.pow(6,o));if(x)sum-=(x===need()-1?92:Math.pow(6,x))*1.12;}return sum;}
+  function bestExtended(){let best=-Infinity,choose=free()[0];for(const i of free()){board[i]='O';const before=rankBoard();let worst=Infinity;for(const j of free()){board[j]='X';worst=Math.min(worst,rankBoard());board[j]='';}board[i]='';const val=Number.isFinite(worst)?before*.25+worst*.75:before;if(val>best){best=val;choose=i;}}return choose;}
+  function aiChoice(){const a=free();if(!a.length)return -1;if(data.aiLevel==='easy')return rnd(a);let i=oneMove('O');if(i>=0)return i;i=oneMove('X');if(i>=0)return i;if(data.aiLevel==='hard')return size===3?minimax('O',0).index:bestExtended();if(size===3&&a.includes(4)&&Math.random()<.7)return 4;const mid=(size-1)/2;const order=a.slice().sort((x,y)=>(Math.abs(Math.floor(x/size)-mid)+Math.abs(x%size-mid))-(Math.abs(Math.floor(y/size)-mid)+Math.abs(y%size-mid)));return Math.random()<.7?rnd(order.slice(0,Math.ceil(order.length/2))):rnd(a);}
+  const score=()=>size===3?data.scores[mode]:data.sizeScores[size][mode];
+  function renderScore(){const s=score();el('tttXScore').textContent=s.x;el('tttOScore').textContent=s.o;el('tttDrawScore').textContent=s.draw;el('tttXName').textContent=mode==='ai'?'DU (X)':'SPIELER 1 (X)';el('tttOName').textContent=mode==='ai'?'KI (O)':'SPIELER 2 (O)';}
+  function renderBoard(wins=[]){boardHost.querySelectorAll('.ttt-cell').forEach((b,i)=>{b.textContent=board[i];b.classList.toggle('o',board[i]==='O');b.classList.toggle('win',wins.includes(i));b.disabled=finished||thinking||!!board[i];b.setAttribute('aria-label',`Reihe ${Math.floor(i/size)+1}, Spalte ${i%size+1}${board[i]?', '+board[i]:', frei'}`);});renderScore();}
+  function setStatus(t,won=false){el('tttStatus').textContent=t;el('tttStatus').classList.toggle('won',won);}
+  function fresh(){if(aiTimer)clearTimeout(aiTimer);aiTimer=null;board=Array(size*size).fill('');turn='X';finished=false;thinking=false;renderBoard();setStatus(mode==='ai'?'Du beginnst mit X.':'Spieler 1 beginnt mit X.');}
+  function configureBoard(n){size=n;lines=lineSet();boardHost.style.setProperty('--sz',size);boardHost.dataset.size=size;boardHost.replaceChildren();const frag=document.createDocumentFragment();for(let i=0;i<size*size;i++){const b=document.createElement('button');b.type='button';b.className='ttt-cell';b.dataset.cell=i;frag.appendChild(b);}boardHost.appendChild(frag);el('winningRule').textContent=need()+' Zeichen in einer Reihe gewinnen.';fresh();}
+  function play(i){if(finished||thinking||i<0||i>=size*size||board[i])return;board[i]=turn;const result=outcome(board);if(result){finished=true;score()[result.who==='draw'?'draw':result.who.toLowerCase()]++;save();renderBoard(result.line);setStatus(result.who==='draw'?'🤝 Unentschieden!':mode==='ai'?(result.who==='X'?'🏆 Du hast gewonnen!':'🤖 Die KI gewinnt!'):`🏆 Spieler ${result.who==='X'?1:2} gewinnt!`,result.who!=='draw');}else{turn=turn==='X'?'O':'X';if(mode==='ai'&&turn==='O'){thinking=true;renderBoard();setStatus('Die KI überlegt ...');aiTimer=setTimeout(()=>{aiTimer=null;const x=aiChoice();thinking=false;if(x>=0)play(x);},370);}else{renderBoard();setStatus(mode==='ai'?'Du bist dran: X':`Spieler ${turn==='X'?1:2} ist dran: ${turn}`);}}const item=boardHost.querySelector(`[data-cell="${i}"]`);if(motion&&item&&item.animate)item.animate([{transform:'scale(.6)',opacity:.2},{transform:'scale(1)',opacity:1}],{duration:260});}
+  boardHost.addEventListener('click',e=>{const b=e.target.closest('[data-cell]');if(b)play(Number(b.dataset.cell));});
+  function alignSelection(seg){
+    if(!seg||seg.getBoundingClientRect().width===0)return;
+    const active=seg.querySelector('button.active');
+    if(!active)return;
+    seg.style.setProperty('--pill-x',active.offsetLeft+'px');
+    seg.style.setProperty('--pill-w',active.offsetWidth+'px');
+  }
+  function alignAllSelections(){document.querySelectorAll('.mini-segment').forEach(alignSelection);}
+  function selectButton(selector,key,chosen){
+    document.querySelectorAll(selector).forEach(b=>{
+      const on=b.dataset[key]===String(chosen);
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+    });
+    alignAllSelections();
+  }
+  addEventListener('resize',alignAllSelections);
+  requestAnimationFrame(alignAllSelections);
+  function renderOptions(){selectButton('[data-ttt-mode]','tttMode',mode);selectButton('[data-ai-level]','aiLevel',data.aiLevel);selectButton('[data-board-size]','boardSize',size);el('tttDifficultyWrap').hidden=mode!=='ai';const labels={easy:'Leicht',normal:'Mittel',hard:'Schwer'};const desc={easy:'Die KI spielt zufällig.',normal:'Die KI erkennt direkte Gewinnchancen.',hard:'Die KI spielt vorausschauend.'};el('tttDifficultyDesc').textContent=desc[data.aiLevel];el('tttOptionsSummary').textContent=`${size}×${size} · ${mode==='ai'?'Gegen KI · '+labels[data.aiLevel]:'2 Spieler'}`;}
+  let optionsOpen=false;
+  function showOptions(value){optionsOpen=!!value;el('tttOptionsToggle').setAttribute('aria-expanded',String(optionsOpen));el('tttOptionsContent').classList.toggle('expanded',optionsOpen);el('tttOptionsContent').inert=!optionsOpen;el('tttOptionsContent').setAttribute('aria-hidden',String(!optionsOpen));if(optionsOpen){requestAnimationFrame(alignAllSelections);setTimeout(alignAllSelections,440);}}
+  el('tttOptionsToggle').addEventListener('click',()=>showOptions(!optionsOpen));
+  document.querySelectorAll('[data-ttt-mode]').forEach(x=>x.addEventListener('click',()=>{mode=x.dataset.tttMode;renderOptions();fresh();}));
+  document.querySelectorAll('[data-ai-level]').forEach(x=>x.addEventListener('click',()=>{data.aiLevel=x.dataset.aiLevel;save();renderOptions();fresh();}));
+  document.querySelectorAll('[data-board-size]').forEach(x=>x.addEventListener('click',()=>{const n=Number(x.dataset.boardSize);if(n!==size){data.boardSize=n;save();configureBoard(n);renderOptions();}}));
+  el('tttRestart').addEventListener('click',fresh);
+  el('tttResetScores').addEventListener('click',()=>{const s=score();s.x=0;s.o=0;s.draw=0;save();fresh();});
+  configureBoard(size);renderOptions();showOptions(false);
+  // Reaction: measure with high resolution monotonic clock.
+  let reactState='idle',timer=null,greenAt=0;
+  const field=el('reactionSurface'),feedback=el('reactionFeedback');
+  function paint(kind,icon,title,info){reactState=kind;field.className='reaction-field '+kind;el('reactionSymbol').textContent=icon;el('reactionHeading').textContent=title;el('reactionDetail').textContent=info;}
+  function cancelReaction(){if(timer!==null)clearTimeout(timer);timer=null;paint('idle','⚡','Reaktion testen','Hier klicken oder tippen');}
+  function renderReact(){const r=data.reaction;el('reactionBest').textContent=r.best??'–';el('reactionLast').textContent=r.last??'–';el('reactionCount').textContent=r.count;el('reactionHistory').replaceChildren();if(!r.history.length){const x=document.createElement('span');x.textContent='Noch keine Versuche.';x.className='mute';el('reactionHistory').appendChild(x);}else for(const n of r.history){const x=document.createElement('span');x.className='result-chip';x.textContent=n+' ms';el('reactionHistory').appendChild(x);}}
+  function startReaction(){if(timer!==null)clearTimeout(timer);feedback.textContent='Warte, bis die Fläche grün wird.';feedback.className='react-note';paint('waiting','🔴','Warte auf Grün ...','Noch nicht tippen!');timer=setTimeout(()=>{timer=null;greenAt=performance.now();paint('ready','🟢','JETZT TIPPEN!','So schnell du kannst!');},1500+Math.random()*3000);}
+  function react(){if(reactState==='waiting'){if(timer!==null)clearTimeout(timer);timer=null;paint('early','⚠️','Zu früh!','Tippe erneut!');feedback.textContent='Versuche es noch einmal.';}else if(reactState==='ready'){const ran=Math.max(0,Math.round(performance.now()-greenAt));const r=data.reaction;const record=r.best===null||ran<r.best;r.last=ran;r.best=r.best===null?ran:Math.min(r.best,ran);r.count++;r.history.unshift(ran);r.history=r.history.slice(0,5);save();renderReact();paint('result',record?'🏆':'⚡',String(ran),'Millisekunden · Noch einmal tippen');feedback.textContent=record?'🏆 Neue Bestzeit!':'Gut gemacht!';feedback.className='react-note success';}else startReaction();}
+  field.addEventListener('click',react);
+  el('reactionRestart').addEventListener('click',startReaction);
+  el('reactionReset').addEventListener('click',()=>{cancelReaction();Object.assign(data.reaction,{best:null,last:null,count:0,history:[]});save();renderReact();feedback.textContent='Starte einen Versuch und schlage deine Bestzeit!';feedback.className='react-note';});
+  renderReact();
+})();
+</script>
+
 </body>
 </html>
