@@ -120,7 +120,7 @@ input,select{-webkit-user-select:text;user-select:text}
 html{background:var(--bg)}
 body{background:var(--bg)!important;min-width:320px;overflow-x:clip}
 header{position:sticky!important;top:0!important;z-index:85!important;max-width:none!important;width:100%!important;margin:0!important;border:0!important;background:var(--bg)!important;box-shadow:none!important;justify-content:space-between;padding:14px max(18px,calc((100vw - 1180px)/2 + 18px))!important;animation:none!important;min-height:76px;isolation:isolate;}
-#topBanner{left:50%!important;transform:translateX(-50%)!important;max-width:min(440px,calc(100vw - 225px));}
+#topBanner{left:50%!important;transform:translateX(-50%)!important;max-width:min(570px,calc(100vw - 250px));width:max-content;box-sizing:border-box;white-space:normal!important;text-align:center;line-height:1.4;}
 #gameNavBackdrop[hidden],#gameNav[hidden],#set[hidden],#otherGames[hidden],#originalGame[hidden],#ticGame[hidden],#reactionGame[hidden],#tttDifficultyWrap[hidden]{display:none!important}
 #gameNavBackdrop{position:fixed;inset:0;background:rgba(9,5,20,.63);backdrop-filter:blur(3px);z-index:119}
 #gameNav{position:fixed;inset:0 auto 0 0;z-index:120;width:min(284px,88vw);height:100vh;height:100dvh;overflow:auto;padding:16px 12px;display:flex;flex-direction:column;gap:1px;background:#171025;color:#faf6ff;border-right:1px solid #433254;box-shadow:15px 0px 38px rgba(0,0,0,.2);animation:slideNav .25s ease both;font-family:inherit}
@@ -251,6 +251,57 @@ html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{transition:
 .d-card.active:not(.claimed){opacity:.65;border:1px solid var(--line);box-shadow:none}
 .d-card.claimed{opacity:1;border:1px solid #22c875;background:rgba(34,200,117,.13);box-shadow:0 0 0 1px rgba(34,200,117,.15),0 0 15px rgba(34,200,117,.23);}
 :root[data-theme="light"] .d-card.claimed{background:#dbfbe9;border-color:#149c5a;box-shadow:0 0 0 1px #25b36b33,0 0 12px #22b46a35}
+
+/* Datenschutzdialog: mittig unten, fuer Mobilgeraete geeignet. */
+.ver{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ver button{font:inherit;color:var(--mute);background:none;border:0;border-bottom:1px solid currentColor;padding:0;cursor:pointer}
+.ver button:hover,.ver button:focus-visible{color:var(--a)}
+.privacy-bar{position:fixed;z-index:270;left:16px;bottom:max(20px,env(safe-area-inset-bottom));transform:none;width:min(440px,calc(100vw - 32px));padding:20px 22px;border:1px solid #6b5297;border-radius:18px;background:#171127;color:#f3ebff;box-shadow:0 20px 65px #06020caa;animation:privacyEnter .38s cubic-bezier(.2,1,.3,1) both}
+.privacy-bar[hidden],.privacy-info[hidden]{display:none!important}
+.privacy-bar h2{font-size:17px;margin:0 0 9px}.privacy-bar p{font-size:13px;line-height:1.65;color:#c9badf;margin:0 0 15px}
+.privacy-actions{display:flex;gap:10px;flex-wrap:wrap}.privacy-actions button{font:inherit;font-weight:800;font-size:14px;border-radius:10px;padding:10px 15px;cursor:pointer}
+.privacy-accept{border:1px solid #ae7dff;background:linear-gradient(120deg,#8642ec,#b749ec);color:white;box-shadow:0 5px 14px #7930c04a}.privacy-decline{border:1px solid #5a476f;background:#231b34;color:#f4edff}
+.privacy-detail-link{border:0;background:none;color:#c6aafa;text-decoration:underline;cursor:pointer;padding:10px 0;font-size:13px}
+.privacy-info{position:fixed;z-index:280;inset:0;display:grid;place-items:center;padding:12px;background:#080512a8;backdrop-filter:blur(3px)}
+.privacy-info section{width:min(600px,100%);max-height:90vh;overflow:auto;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 24px 65px #0006}
+.privacy-info h2{font-size:21px;margin:0 0 8px}.privacy-info h3{font-size:15px;margin:16px 0 5px}.privacy-info p{font-size:13px;line-height:1.7;color:var(--ink);margin:0}.privacy-info button{border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--bg);padding:10px 12px;font-weight:700;cursor:pointer;margin:14px 7px 0 0}
+@keyframes privacyEnter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.privacy-bar{padding:17px 16px;bottom:max(10px,env(safe-area-inset-bottom))}.ver{justify-content:center;gap:8px;margin:12px 0}}
+@media(prefers-reduced-motion:reduce){.privacy-bar{animation:none!important}}
+.upgrade-tier{padding:8px 10px;margin:16px 0 8px;border-radius:10px;border:1px solid var(--line);font-weight:800;font-size:12px;color:var(--a);background:var(--bg)}
+
+/* Animierte Auswahl ausschliesslich bei den beiden Datenschutz-Buttons. */
+.privacy-actions .privacy-accept,.privacy-actions .privacy-decline{transition:transform .24s cubic-bezier(.2,1.3,.3,1),box-shadow .24s,filter .24s}
+@media(hover:hover) and (pointer:fine){.privacy-actions .privacy-accept:hover,.privacy-actions .privacy-decline:hover{transform:translateY(-5px) scale(1.035);filter:brightness(1.13);box-shadow:0 10px 22px #914bc35a}}
+.privacy-actions .privacy-accept:active,.privacy-actions .privacy-decline:active{transform:scale(.96)}
+.privacy-actions button:focus-visible{outline:2px solid #dac4ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.privacy-actions .privacy-accept,.privacy-actions .privacy-decline{transition:none!important}}
+</style>
+<style id="focused-fixes">
+.save-notice{margin:2px auto 9px;padding:7px 12px;border-radius:11px;border:1px solid #a782ff;background:rgba(112,63,184,.16);color:var(--ink);font-size:12px;font-weight:650;line-height:1.4;max-width:320px}
+.save-header-notice{display:table;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;font-size:14px;font-weight:800;line-height:1.45;text-align:center;margin:10px auto 0;padding:9px 17px;color:#ff788e;background:rgba(223,38,72,.13);border:1px solid #ff3e66;border-radius:8px;box-shadow:inset 0 0 9px #fe3a5317}
+.save-header-notice[hidden]{display:none!important}
+/* Ersteintritt: vor einer Entscheidung kann das Spiel nicht bedient werden. */
+.privacy-shield{position:fixed;inset:0;z-index:265;background:rgba(8,4,19,.68);backdrop-filter:blur(3px)}
+.privacy-shield[hidden]{display:none!important}
+body.privacy-pending{overflow:hidden}
+body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a579d750;border-color:#b785ff}
+/* Langer Bannertext bleibt vollständig sichtbar statt abgeschnitten. */
+#topBanner{overflow:hidden!important;white-space:normal!important;max-width:min(570px,calc(100vw - 260px))!important;}
+#hdrStatusText{display:inline;overflow-wrap:break-word;}
+@media(max-width:780px){#topBanner{width:auto;max-width:100%!important;left:auto!important;transform:none!important;}}
+/* Nach Menu-Schliessen greift keine unsichtbare Backdrop-Schicht mehr Klicks ab. */
+#gameNavBackdrop:not(.nav-visible){pointer-events:none}
+#gameNav:not(.nav-visible){pointer-events:none}
+@media(prefers-reduced-motion:reduce){.privacy-shield{backdrop-filter:none}}
+</style>
+<style>
+/* Orange NEU-Abzeichen und sanfte Sonne/Mond-Umschaltanimation */
+.upgrade-new{display:inline-block;margin-left:8px;padding:2px 6px;color:#ffe78b;background:rgba(223,151,28,.14);border:1px solid #c99437;border-radius:5px;font-size:9px;font-weight:850;vertical-align:middle;letter-spacing:.04em}
+#thm{position:relative;isolation:isolate}
+#thm.theme-pulse::after{content:"";pointer-events:none;position:absolute;inset:-3px;border-radius:999px;border:2px solid #ad75fb;animation:themeRipple .5s ease-out both}
+@keyframes themeRipple{from{opacity:.8;transform:scale(.92)}to{opacity:0;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){#thm.theme-pulse::after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -323,11 +374,11 @@ html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{transition:
   <style>
     @keyframes ruhigesLeuchten {
       0%, 100% {
-        box-shadow: 0 4px 16px rgba(255, 23, 68, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        box-shadow: inset 0 0 12px rgba(255, 23, 68, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.18);
         border-color: rgba(255, 46, 85, 0.65);
       }
       50% {
-        box-shadow: 0 4px 28px rgba(255, 23, 68, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        box-shadow: inset 0 0 22px rgba(255, 23, 68, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.3);
         border-color: rgba(255, 46, 85, 1);
       }
     }
@@ -358,6 +409,7 @@ html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{transition:
     <button type="button" class="game-open" id="gameOpen" aria-label="Spiele öffnen" aria-controls="gameNav" aria-expanded="false"><span class="bars"><i></i><i></i><i></i></span></button>
   </div>
 </header>
+<div id="saveHeaderNotice" class="save-header-notice" role="status" hidden>⚠ Deine Spielstände werden nicht gespeichert.</div>
 
 <main id="originalGame">
   <section class="card stats" aria-label="Statistik">
@@ -425,7 +477,67 @@ html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{transition:
   </section>
 </main>
 
-<footer class="ver" id="footerVer">Klicker · Version 1.2.4 · Entwickelt von Florian ·</footer>
+<footer class="ver" id="footerVer"><span>Klicker · Version 1.2.9 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
+<div class="privacy-shield" id="privacyShield" hidden aria-hidden="true"></div>
+<div class="privacy-bar" id="privacyBanner" role="dialog" aria-labelledby="privacyTitle" aria-describedby="privacyText" hidden>
+  <h2 id="privacyTitle">Cookies &amp; Datenschutz</h2>
+  <p id="privacyText">Wir verwenden keine Werbe- oder Tracking-Cookies. <strong>Akzeptieren:</strong> Spielstände, Erfolge, Spielername und Einstellungen werden nur in deinem Browser gespeichert. <strong>Ablehnen:</strong> Es werden keine Spielstände oder Einstellungen dauerhaft gespeichert. Nur deine Ablehnung merken wir uns im Browser, damit wir nicht erneut fragen.</p>
+  <div class="privacy-actions"><button type="button" class="privacy-accept" id="privacyAccept">Akzeptieren</button><button type="button" class="privacy-decline" id="privacyReject">Ablehnen</button></div>
+  <button type="button" class="privacy-detail-link" id="privacyReadMore">Datenschutzhinweise lesen</button>
+</div>
+<div class="privacy-info" id="privacyInfo" hidden role="dialog" aria-modal="true" aria-labelledby="privacyInfoTitle">
+  <section>
+  <h2 id="privacyInfoTitle">Datenschutzhinweise</h2>
+  <p>Diese Spieleseite verwendet im bereitgestellten HTML-Code keine Werbe- oder Analyse-Dienste und setzt selbst keine Tracking-Cookies ein.</p>
+  <h3>Freiwillige Speicherung im Browser</h3>
+  <p>Wenn du „Akzeptieren“ auswählst, werden im lokalen Speicher deines Browsers unter anderem Funken, Upgrades, Wiedergeburten, tägliche Belohnungen, Erfolge, Tic-Tac-Toe-Ergebnisse, Reaktionszeiten, dein freiwilliger Spielername und die ausgewählte Darstellung gespeichert. Beim Ablehnen kannst du spielen, aber Spielstände und Einstellungen werden nicht dauerhaft gespeichert. Nur die Ablehnung selbst wird lokal gespeichert, damit die Frage nicht bei jedem Aufruf erneut erscheint.</p>
+  <h3>Deine Entscheidung</h3>
+  <p>Wir merken uns deine Zustimmung oder Ablehnung im Browser, damit du nicht bei jedem Aufruf erneut gefragt wirst. Über „Cookie-Einstellungen“ unten kannst du sie jederzeit ändern. Bereits vorhandene Spielstände werden beim Ablehnen nicht automatisch gelöscht.</p>
+  <h3>Übertragung und Hosting</h3>
+  <p>Die Spieleseite wird über GitHub Pages bereitgestellt. Diese HTML-Datei enthält keine eigenen Statistik- oder Werbedienste. Beim Aufruf kann der Hostinganbieter technische Verbindungsdaten, zum Beispiel IP-Adressen, verarbeiten. Weitere Informationen findest du in den Datenschutzhinweisen von GitHub.</p>
+  <div><button type="button" id="privacyClose">Schließen</button><button type="button" id="privacyClear">Lokale Spieldaten löschen</button></div>
+  </section>
+</div>
+<script>
+(function(){
+  'use strict';
+  const KEY='florian-privacy-choice';
+  let choice=null;
+  try{choice=localStorage.getItem(KEY);}catch(e){}
+  const banner=document.getElementById('privacyBanner');
+  const info=document.getElementById('privacyInfo');
+  const shield=document.getElementById('privacyShield');
+  const isFirstVisit=choice!=='yes' && choice!=='no';
+  if(isFirstVisit)document.querySelectorAll('header, main, #gameNav, #footerVer').forEach(section=>{section.inert=true;});
+  window.privacyStoreEnabled=()=>choice==='yes';
+  const notSaved=choice==='no';
+  document.getElementById('saveHeaderNotice').hidden=!notSaved;
+  window.privacyRefreshGame=()=>{};
+  function openBanner(){banner.hidden=false;if(isFirstVisit){shield.hidden=false;document.body.classList.add('privacy-pending');}document.getElementById('privacyAccept').focus();}
+  function choose(value){
+    choice=value;
+    try{localStorage.setItem(KEY,value);}catch(e){}
+    banner.hidden=true;shield.hidden=true;document.body.classList.remove('privacy-pending');
+    // Beim Wechsel der Auswahl Spielfortschritt und Speicherschutz konsistent neu laden.
+    location.reload();
+  }
+  document.getElementById('privacyAccept').addEventListener('click',()=>choose('yes'));
+  document.getElementById('privacyReject').addEventListener('click',()=>choose('no'));
+  document.getElementById('privacySettings').addEventListener('click',openBanner);
+  const showInfo=()=>{info.hidden=false;document.getElementById('privacyClose').focus();};
+  document.getElementById('privacyLink').addEventListener('click',showInfo);
+  document.getElementById('privacyReadMore').addEventListener('click',showInfo);
+  document.getElementById('privacyClose').addEventListener('click',()=>{info.hidden=true;});
+  info.addEventListener('click',e=>{if(e.target===info)info.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!info.hidden){info.hidden=true;}});
+  document.getElementById('privacyClear').addEventListener('click',()=>{
+    if(!confirm('Alle gespeicherten Spielstände und Einstellungen aus diesem Browser entfernen?'))return;
+    for(const k of ['klick-schmiede-v6','klicker-minigames-v1'])try{localStorage.removeItem(k);}catch(e){}
+    info.hidden=true;location.reload();
+  });
+  if(isFirstVisit){shield.hidden=false;document.body.classList.add('privacy-pending');requestAnimationFrame(openBanner);}
+})();
+</script>
 
 <script>
 
@@ -446,8 +558,8 @@ const U=[
   {name:"Mega-Klick",desc:"+18 pro Klick",base:95000,g:2.5,req:1,max:30},
   {name:"Funkenmine",desc:"+75 pro Sekunde",base:280000,g:2.6,req:1,max:30},
   {name:"Kristallkern",desc:"+50 % auf alles",base:2200000,g:4.2,req:2,max:10},
-  {name:"Sternenschmiede",desc:"+800 pro Sekunde",base:15000000,g:2.8,req:4,max:25},
-  {name:"Supernova",desc:"+600 pro Klick",base:120000000,g:3.0,req:5,max:20},
+  {name:"Sternenschmiede",desc:"+100 pro Sekunde",base:15000000,g:2.8,req:4,max:25},
+  {name:"Supernova",desc:"+250 pro Sekunde",base:120000000,g:3.0,req:5,max:20},
   {name:"Turbo-Finger",desc:"+3 pro Klick",base:1100,g:2.35,max:35},
   {name:"Funken-Bohrer",desc:"+20 pro Sekunde",base:42000,g:2.45,max:35},
   {name:"Aurora-Verstaerker",desc:"+15 % auf alles",base:195000,g:2.9,req:1,max:20}
@@ -490,8 +602,8 @@ const RB=[200000, 1350000, 8500000, 53000000, 325000000];
 const rbCost=()=>S.rb<RB.length ? RB[S.rb] : Math.floor(RB[RB.length-1]*Math.pow(4.3, S.rb-RB.length+1));
 const rbF=()=>1+.12*S.rb;
 const mult=()=>(1+.25*S.lv[2]+.50*S.lv[7]+.15*S.lv[12])*rbF();
-const power=()=>(1+S.lv[0]+18*S.lv[5]+600*S.lv[9]+3*S.lv[10])*mult();
-const aps=()=>(S.lv[1]+6*S.lv[4]+75*S.lv[6]+800*S.lv[8]+20*S.lv[11])*mult();
+const power=()=>(1+S.lv[0]+18*S.lv[5]+3*S.lv[10])*mult();
+const aps=()=>(S.lv[1]+6*S.lv[4]+75*S.lv[6]+100*S.lv[8]+250*S.lv[9]+20*S.lv[11])*mult();
 
 const fmt=v=>{
   if(v<1e6)return Math.floor(v).toLocaleString("de-DE");
@@ -503,7 +615,15 @@ const first=v=>{try{const g=[...new Intl.Segmenter().segment(v)][0];return g?g.s
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* Tabs, Shop, Erfolge */
-$("#p-up").innerHTML=U.map((u,i)=>`<button class="up" data-i="${i}"><b>${u.name}</b><strong class="co"></strong><span>${u.desc}</span><em class="lv"></em></button>`).join("");
+// Nach Freischalt-Wiedergeburten und dann nach Grundpreis sortieren.
+const upgradeOrder=U.map((u,i)=>i).sort((a,b)=>(U[a].req||0)-(U[b].req||0)||U[a].base-U[b].base);
+let lastTier=-1;
+$("#p-up").innerHTML=upgradeOrder.map(i=>{
+  const u=U[i],tier=u.req||0;
+  const heading=tier!==lastTier?`<div class="upgrade-tier">${tier===0?'Von Anfang an':'Ab Wiedergeburt '+tier}</div>`:'';
+  lastTier=tier;
+  return heading+`<button class="up" data-i="${i}"><b>${u.name}${(i===8||i===9)?'<small class="upgrade-new">NEU</small>':''}</b><strong class="co"></strong><span>${u.desc}</span><em class="lv"></em></button>`;
+}).join("");
 $("#p-ac").innerHTML=A.map(a=>`<div class="ac"><i>${a[0]}</i><div><b>${a[1]}</b><span>${a[2]}</span></div></div>`).join("");
 const TG={up:262,rb:300,dy:145,ac:40};
 function moveInd(b){if(!b)return;const i=$("#ind");i.style.width=b.offsetWidth+"px";i.style.transform="translateX("+b.offsetLeft+"px)"}
@@ -577,7 +697,7 @@ $("#dyClaimBtn").onclick=()=>{
 };
 
 /* Fester Begrüßungstext, ohne Serververbindung oder Verwaltungsbereich. */
-$("#hdrStatusText").textContent="Willkommen auf der Webseite. NEW Version 1.2.4";
+$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.2.9";
 /* Einstellungen, Profil, Design & Schließen bei Klick außerhalb */
 const iFx=$("#iFx");
 function fields(){
@@ -659,6 +779,17 @@ $("#thm").addEventListener("click",e=>{
   document.documentElement.classList.add('theme-snap');
   S.theme=b.dataset.m;
   look();save();
+  if(wasDark!==toDark){
+    const themeSwitch=$("#thm");themeSwitch.classList.remove("theme-pulse");void themeSwitch.offsetWidth;themeSwitch.classList.add("theme-pulse");
+    setTimeout(()=>themeSwitch.classList.remove("theme-pulse"),550);
+  }
+  if(wasDark!==toDark && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    b.animate([
+      {transform:'scale(0.88) rotate(-18deg)',filter:'brightness(1.5)'},
+      {transform:'scale(1.16) rotate(10deg)',filter:'brightness(1.35)',offset:0.45},
+      {transform:'scale(1) rotate(0deg)',filter:'brightness(1)'}
+    ],{duration:390,easing:'cubic-bezier(.2,1,.35,1)'});
+  }
   const indicator=$("#thm i");
   if(wasDark!==toDark&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     indicator.getAnimations().forEach(a=>a.cancel());
@@ -675,12 +806,13 @@ $("#dYes").onclick=()=>{
 };
 
 /* Flüssige, lag-freie Effekte */
-const cv=$("#fx"),ctx=cv.getContext("2d");let P=[],W=0,H=0;
+const cv=$("#fx"),ctx=cv.getContext("2d");let P=[],W=0,H=0;let fxRunning=false;
 function size(){const d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 size();addEventListener("resize",size);
 const PAL=["#ffd36a","#ffb347","#ff9a3c","#d058f0","#8a5cff"];const col=()=>PAL[Math.random()*5|0];
 function burst(x,y,n){
   if(P.length>140)return;
+  if(!fxRunning){fxRunning=true;requestAnimationFrame(loop);}
   n=Math.min(n,18);
   if(S.fx==="ringe"){
     for(let k=0;k<2;k++)P.push({t:"r",x,y,r:10+k*10,vr:4+k*1.5,c:col(),l:1,d:.035+k*.005});
@@ -709,9 +841,8 @@ function loop(){
     }
     ctx.globalAlpha=1;
   }
-  requestAnimationFrame(loop);
+  if(P.length && !document.hidden)requestAnimationFrame(loop);else {fxRunning=false;if(document.hidden)P.length=0;}
 }
-requestAnimationFrame(loop);
 
 /* Anti-Autoklicker & 1-Finger-Schutz */
 const big=$("#big");
@@ -817,7 +948,8 @@ function render(){
   $("#sPow").textContent=fmt(power());$("#sAps").textContent=fmt(aps());
   $("#sClk").textContent=fmt(S.clicks);$("#sRb").textContent=x2(rbF());
   $("#plv").textContent="Wiedergeburten: "+S.rb;
-  document.querySelectorAll("#p-up .up").forEach((b,i)=>{
+  document.querySelectorAll("#p-up .up").forEach(b=>{
+    const i=Number(b.dataset.i);
     const m=maxed(i),lock=S.rb<(U[i].req||0);
     b.querySelector(".co").textContent=lock?"🔒":m?"Max":fmt(cost(i));
     b.querySelector(".lv").textContent=lock?"Ab Wiedergeburt "+U[i].req:"Stufe "+S.lv[i]+(U[i].max?" / "+U[i].max:"");
@@ -836,16 +968,17 @@ function render(){
 setInterval(()=>{if(aps()>0){S.n+=aps()/10;render()}},100);
 setInterval(save,2000);addEventListener("pagehide",save);
 const KEY="klick-schmiede-v6";
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(!window.privacyStoreEnabled())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function loadGame(){
   let raw=null;
-  try{raw=localStorage.getItem(KEY);}catch(e){}
+  try{if(window.privacyStoreEnabled())raw=localStorage.getItem(KEY);}catch(e){}
   try{if(raw)S={...DEF,...JSON.parse(raw)}}catch(e){S={...DEF}}
   fields();look();render();
 }
 $("#iName").addEventListener("input",()=>{S.player=$("#iName").value.trim().slice(0,20)||DEF.player;look();save()});
 ["contextmenu","copy","cut","dragstart"].forEach(ev=>addEventListener(ev,e=>{if(!(e.target.closest&&e.target.closest("input,select")))e.preventDefault()}));
 loadGame();
+window.privacyRefreshGame=()=>{loadGame();};
 setTimeout(()=>pick(document.querySelector(".tabs button")),50);
 addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 </script>
@@ -858,6 +991,7 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   const names={klicker:'Klicker',ttt:'Tic Tac Toe',reaction:'Reaktionstest'};
   let current='klicker';
   let navTimer=0;
+  let closingNav=false;
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   function closeGames(){
     clearTimeout(navTimer);
@@ -865,12 +999,15 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
     el('gear').setAttribute('aria-expanded','false');
     el('set').hidden=true;
     nav.classList.remove('nav-visible');backdrop.classList.remove('nav-visible');
-    const done=()=>{nav.hidden=true;backdrop.hidden=true;document.body.classList.remove('menu-open');};
-    if(reducedMotion.matches)done();else navTimer=setTimeout(done,410);
+    const done=()=>{if(!closingNav)return;nav.hidden=true;backdrop.hidden=true;document.body.classList.remove('menu-open');closingNav=false;};
+    closingNav=true;document.body.classList.remove('menu-open');backdrop.style.pointerEvents='none';nav.style.pointerEvents='none';
+    // Do not block header clicks while the drawer slides out.
+    if(reducedMotion.matches)done();else navTimer=setTimeout(done,420);
   }
   window.closeGames=closeGames;
   function showGames(){
-    clearTimeout(navTimer);
+    clearTimeout(navTimer);closingNav=false;
+    backdrop.style.pointerEvents='';nav.style.pointerEvents='';
     nav.hidden=false;backdrop.hidden=false;
     document.body.classList.add('menu-open');
     trigger.setAttribute('aria-expanded','true');
@@ -900,7 +1037,7 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   const blank=()=>({aiLevel:'normal',boardSize:3,scores:{ai:{x:0,o:0,draw:0},duo:{x:0,o:0,draw:0}},sizeScores:{4:{ai:{x:0,o:0,draw:0},duo:{x:0,o:0,draw:0}},5:{ai:{x:0,o:0,draw:0},duo:{x:0,o:0,draw:0}}},reaction:{best:null,last:null,count:0,history:[]}});
   const data=blank();
   try{
-    const old=JSON.parse(localStorage.getItem(STORE)||'null');
+    const old=window.privacyStoreEnabled()?JSON.parse(localStorage.getItem(STORE)||'null'):null;
     if(old&&typeof old==='object'){
       if(['easy','normal','hard'].includes(old.aiLevel))data.aiLevel=old.aiLevel;
       if([3,4,5].includes(old.boardSize))data.boardSize=old.boardSize;
@@ -910,7 +1047,7 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
       if(old.reaction){for(const k of ['best','last']){const v=old.reaction[k];if(Number.isFinite(v)&&v>=0)data.reaction[k]=v;}if(Array.isArray(old.reaction.history))data.reaction.history=old.reaction.history.filter(x=>Number.isFinite(x)&&x>=0).slice(0,5);data.reaction.count=Number.isSafeInteger(old.reaction.count)?Math.max(0,old.reaction.count):data.reaction.history.length;}
     }
   }catch(e){}
-  const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){}};
+  const save=()=>{if(!window.privacyStoreEnabled())return;try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){}};
   const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const boardHost=el('tttBoard');
   let size=data.boardSize,mode='ai',turn='X',board=[],finished=false,thinking=false,aiTimer=null,lines=[];
@@ -974,7 +1111,7 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 })();
 </script>
 
-  <style>
+<style>
   .fx-label .beta-badge {
     display: inline-block !important;
     background-color: rgba(250, 204, 21, 0.15) !important;
