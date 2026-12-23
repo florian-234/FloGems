@@ -477,7 +477,7 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
   </section>
 </main>
 
-<footer class="ver" id="footerVer"><span>Klicker · Version 1.2.9 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
+<footer class="ver" id="footerVer"><span>Klicker · Version 1.3.0 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
 <div class="privacy-shield" id="privacyShield" hidden aria-hidden="true"></div>
 <div class="privacy-bar" id="privacyBanner" role="dialog" aria-labelledby="privacyTitle" aria-describedby="privacyText" hidden>
   <h2 id="privacyTitle">Cookies &amp; Datenschutz</h2>
@@ -697,7 +697,7 @@ $("#dyClaimBtn").onclick=()=>{
 };
 
 /* Fester Begrüßungstext, ohne Serververbindung oder Verwaltungsbereich. */
-$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.2.9";
+$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.3.0";
 /* Einstellungen, Profil, Design & Schließen bei Klick außerhalb */
 const iFx=$("#iFx");
 function fields(){
@@ -1111,21 +1111,201 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 })();
 </script>
 
+
+
+
+<!-- WEIHNACHTS- & LAUFLICHT-DEKO BEREINIGT (Nach Weihnachten einfach diesen Block löschen) -->
 <style>
-  .fx-label .beta-badge {
-    display: inline-block !important;
-    background-color: rgba(250, 204, 21, 0.15) !important;
-    color: #fde047 !important;
-    border: 1px solid rgba(250, 204, 21, 0.5) !important;
-    padding: 2px 7px !important;
+  @keyframes weihnachtsVerlauf {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes weichesFliessen {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  @keyframes laufLichtImpuls {
+    0% { left: -40%; }
+    100% { left: 115%; }
+  }
+
+  @keyframes lichtGlanz {
+    0% { left: -100%; }
+    35%, 100% { left: 150%; }
+  }
+
+  @keyframes baumWackeln {
+    0%, 100% { transform: rotate(-6deg) scale(1); }
+    50% { transform: rotate(6deg) scale(1.08); }
+  }
+
+  @keyframes sternFunkeln {
+    0%, 100% { transform: scale(0.95); opacity: 0.85; filter: brightness(1); }
+    50% { transform: scale(1.15); opacity: 1; filter: brightness(1.4); }
+  }
+
+  .kein-weisser-strich::after,
+  .kein-weisser-strich::before {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  .weihnachts-banner-container {
+    margin-top: 25px;
+    padding: 0 4px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .weihnachts-banner-oben {
+    max-width: 420px !important;
+    margin: 16px auto 8px auto !important;
+    padding: 0 15px !important;
+  }
+
+  .weihnachts-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #2b633c, #823232, #2b633c) !important;
+    background-size: 200% 200% !important;
+    animation: weihnachtsVerlauf 6s ease infinite !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 50px !important;
+    padding: 10px 12px !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 0.82rem !important;
+    letter-spacing: -0.2px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 15px rgba(245, 197, 66, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    user-select: none;
+  }
+
+  .weihnachts-banner-oben .weihnachts-banner {
+    font-size: 0.92rem !important;
+    padding: 10px 22px !important;
+  }
+
+  .weihnachts-banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-25deg);
+    animation: lichtGlanz 4.5s infinite;
+  }
+
+  .weihnachts-baum {
+    display: inline-block;
+    animation: baumWackeln 2.2s ease-in-out infinite;
+    margin-right: 3px;
+  }
+
+  .weihnachts-stern {
+    display: inline-block;
+    animation: sternFunkeln 1.8s ease-in-out infinite;
+    margin-left: 3px;
+  }
+
+  /* Weicher Weihnachts-Streifen mit Lauflicht (nur oben unter dem Header) */
+  .rgb-led-leiste {
+    position: relative !important;
+    overflow: hidden !important;
+    display: block !important;
+    height: 4px !important;
+    min-height: 4px !important;
+    width: 96% !important;
+    max-width: 1320px !important;
+    margin: 12px auto 0 auto !important;
+    border: none !important;
+    background: linear-gradient(
+      90deg,
+      #1f5c35, #d4af37, #9e2a2b, #2b633c, #e6be5a, #822424, #1f5c35
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: weichesFliessen 3.5s linear infinite !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.45), 0 0 10px rgba(158, 42, 43, 0.4) !important;
     border-radius: 6px !important;
-    font-size: 0.7em !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.06em !important;
-    margin-left: 8px !important;
-    vertical-align: middle !important;
+    opacity: 1 !important;
+  }
+
+  .rgb-led-leiste::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -40% !important;
+    width: 35% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 250, 225, 0.95), transparent) !important;
+    border-radius: 6px !important;
+    animation: laufLichtImpuls 2s ease-in-out infinite !important;
   }
 </style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const bannerInhalt = `
+      <div class="weihnachts-banner">
+        <span class="weihnachts-baum">🎄</span> Fröhliche Weihnachten! <span class="weihnachts-stern">✨</span>
+      </div>
+    `;
+
+    const alleElemente = Array.from(document.querySelectorAll("*"));
+
+    // 1. NUR den Banner unter "Einstellungen" im 3-Striche-Menü einfügen (Trennlinien im Menü bleiben unberührt)
+    const einstellungenBox = alleElemente.find(el =>
+      (el.tagName === "DIV" || el.tagName === "SECTION" || el.tagName === "DETAILS") &&
+      el.textContent.includes("Spielstand löschen") &&
+      el.children.length > 0
+    );
+    if (einstellungenBox) {
+      einstellungenBox.insertAdjacentHTML("afterend", `<div class="weihnachts-banner-container">${bannerInhalt}</div>`);
+    }
+
+    // 2. Großen weißen Streifen oben unter dem Header durch Weihnachts-Lauflicht-Leiste ersetzen
+    const headerKandidaten = alleElemente.filter(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top < 100 && rect.width > 500 && rect.height > 30 && rect.height < 130 && el.textContent.includes("Wiedergeburten:");
+    });
+
+    const topBar = headerKandidaten[0];
+    if (topBar) {
+      let naechstes = topBar.nextElementSibling;
+      if (naechstes && (naechstes.tagName === "HR" || naechstes.getBoundingClientRect().height <= 6)) {
+        naechstes.remove();
+      }
+
+      topBar.style.borderBottom = "none";
+      topBar.classList.add("kein-weisser-strich");
+
+      topBar.querySelectorAll("*").forEach(kind => {
+        const r = kind.getBoundingClientRect();
+        if (r.width > 500 && r.height <= 6) {
+          kind.remove();
+        }
+      });
+
+      const obererBereichHTML = `
+        <div class="rgb-led-leiste"></div>
+        <div class="weihnachts-banner-container weihnachts-banner-oben">${bannerInhalt}</div>
+      `;
+      topBar.insertAdjacentHTML("afterend", obererBereichHTML);
+    }
+  });
+</script>
 
 </body>
 </html>
