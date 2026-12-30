@@ -477,7 +477,7 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
   </section>
 </main>
 
-<footer class="ver" id="footerVer"><span>FloGems · Version 1.3.0 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
+<footer class="ver" id="footerVer"><span>FloGems · Version 1.3.1 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
 <div class="privacy-shield" id="privacyShield" hidden aria-hidden="true"></div>
 <div class="privacy-bar" id="privacyBanner" role="dialog" aria-labelledby="privacyTitle" aria-describedby="privacyText" hidden>
   <h2 id="privacyTitle">Cookies &amp; Datenschutz</h2>
@@ -697,7 +697,7 @@ $("#dyClaimBtn").onclick=()=>{
 };
 
 /* Fester Begrüßungstext, ohne Serververbindung oder Verwaltungsbereich. */
-$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.3.0";
+$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.3.1";
 /* Einstellungen, Profil, Design & Schließen bei Klick außerhalb */
 const iFx=$("#iFx");
 function fields(){
@@ -1114,197 +1114,232 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 
 
 
-<!-- WEIHNACHTS- & LAUFLICHT-DEKO BEREINIGT (Nach Weihnachten einfach diesen Block löschen) -->
+
+
+
+<!-- === TEIL 1: SILVESTER HINTERGRUND & TRANSPARENTE TOP-LEISTE === -->
 <style>
-  @keyframes weihnachtsVerlauf {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  html, body {
+    background: transparent !important;
   }
 
-  @keyframes weichesFliessen {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
-
-  @keyframes laufLichtImpuls {
-    0% { left: -40%; }
-    100% { left: 115%; }
-  }
-
-  @keyframes lichtGlanz {
-    0% { left: -100%; }
-    35%, 100% { left: 150%; }
-  }
-
-  @keyframes baumWackeln {
-    0%, 100% { transform: rotate(-6deg) scale(1); }
-    50% { transform: rotate(6deg) scale(1.08); }
-  }
-
-  @keyframes sternFunkeln {
-    0%, 100% { transform: scale(0.95); opacity: 0.85; filter: brightness(1); }
-    50% { transform: scale(1.15); opacity: 1; filter: brightness(1.4); }
-  }
-
-  .kein-weisser-strich::after,
-  .kein-weisser-strich::before {
-    display: none !important;
-    content: none !important;
-    border: none !important;
-    background: none !important;
-  }
-
-  .weihnachts-banner-container {
-    margin-top: 25px;
-    padding: 0 4px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .weihnachts-banner-oben {
-    max-width: 420px !important;
-    margin: 16px auto 8px auto !important;
-    padding: 0 15px !important;
-  }
-
-  .weihnachts-banner {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(90deg, #2b633c, #823232, #2b633c) !important;
-    background-size: 200% 200% !important;
-    animation: weihnachtsVerlauf 6s ease infinite !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    border-radius: 50px !important;
-    padding: 10px 12px !important;
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    font-size: 0.82rem !important;
-    letter-spacing: -0.2px !important;
-    white-space: nowrap !important;
-    text-align: center !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    box-shadow: 0 4px 15px rgba(245, 197, 66, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4) !important;
-    user-select: none;
-  }
-
-  .weihnachts-banner-oben .weihnachts-banner {
-    font-size: 0.92rem !important;
-    padding: 10px 22px !important;
-  }
-
-  .weihnachts-banner::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-    transform: skewX(-25deg);
-    animation: lichtGlanz 4.5s infinite;
-  }
-
-  .weihnachts-baum {
-    display: inline-block;
-    animation: baumWackeln 2.2s ease-in-out infinite;
-    margin-right: 3px;
-  }
-
-  .weihnachts-stern {
-    display: inline-block;
-    animation: sternFunkeln 1.8s ease-in-out infinite;
-    margin-left: 3px;
-  }
-
-  /* Weicher Weihnachts-Streifen mit Lauflicht (nur oben unter dem Header) */
-  .rgb-led-leiste {
-    position: relative !important;
-    overflow: hidden !important;
-    display: block !important;
-    height: 4px !important;
-    min-height: 4px !important;
-    width: 96% !important;
-    max-width: 1320px !important;
-    margin: 12px auto 0 auto !important;
-    border: none !important;
-    background: linear-gradient(
-      90deg,
-      #1f5c35, #d4af37, #9e2a2b, #2b633c, #e6be5a, #822424, #1f5c35
-    ) !important;
-    background-size: 200% 100% !important;
-    animation: weichesFliessen 3.5s linear infinite !important;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.45), 0 0 10px rgba(158, 42, 43, 0.4) !important;
-    border-radius: 6px !important;
-    opacity: 1 !important;
-  }
-
-  .rgb-led-leiste::after {
-    content: "" !important;
-    position: absolute !important;
+  #ny27-scene {
+    position: fixed !important;
     top: 0 !important;
-    left: -40% !important;
-    width: 35% !important;
-    height: 100% !important;
-    background: linear-gradient(90deg, transparent, rgba(255, 250, 225, 0.95), transparent) !important;
-    border-radius: 6px !important;
-    animation: laufLichtImpuls 2s ease-in-out infinite !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+  }
+
+  #ny27-scene canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  #ny27-city {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 23%;
+    background: linear-gradient(transparent, #090b25 80%);
+    opacity: 0.8;
+  }
+
+  /* Macht den schwarzen Balken oben durchsichtig und entfernt die harte weiße Linie */
+  .ny27-clean-header {
+    background: rgba(16, 11, 48, 0.25) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+</style>
+
+<div id="ny27-scene" aria-hidden="true">
+  <canvas id="ny27-canvas"></canvas>
+  <div id="ny27-city"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Schwarzen Balken oben durchsichtig machen
+  function cleanTopBar() {
+    const header = document.querySelector('header') || [...document.querySelectorAll('div, nav')].find(
+      el => el.textContent.includes('Willkommen auf der Webseite') && el.getBoundingClientRect().height < 120
+    );
+    if (header) {
+      header.classList.add('ny27-clean-header');
+      // Falls noch ein innerer Container einen schwarzen Hintergrund hat, auch durchsichtig machen
+      if (header.firstElementChild && header.firstElementChild.getBoundingClientRect().width > window.innerWidth * 0.8) {
+        header.firstElementChild.style.background = 'transparent';
+        header.firstElementChild.style.borderBottom = 'none';
+      }
+    }
+  }
+  cleanTopBar();
+  window.addEventListener('DOMContentLoaded', cleanTopBar);
+
+  // Silvester-Feuerwerk & Stadt
+  const scene = document.getElementById('ny27-scene');
+  const canvas = document.getElementById('ny27-canvas');
+  if (!scene || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, dpr = 1, rockets = [], sparks = [], buildings = [];
+  const palette = ['#ffd85a', '#ff548f', '#56e8ff', '#a77aff', '#78ffba'];
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildings = [];
+    let x = 0;
+    while (x < w) {
+      let bw = 22 + Math.random() * 55;
+      let bh = 35 + Math.random() * Math.min(170, h * 0.25);
+      buildings.push({ x, bw, bh });
+      x += bw + 2;
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function launch() {
+    rockets.push({
+      x: Math.random() * w,
+      y: h + 8,
+      vx: (Math.random() - 0.5) * 1.5,
+      vy: -(5 + Math.random() * 3),
+      target: h * (0.12 + Math.random() * 0.4),
+      c: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
+
+  function burst(r) {
+    for (let i = 0; i < 55; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = 1 + Math.random() * 4;
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: r.c });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#100b30');
+    sky.addColorStop(1, '#241039');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    for (const b of buildings) {
+      ctx.fillStyle = '#080d25';
+      ctx.fillRect(b.x, h - b.bh, b.bw, b.bh);
+      ctx.fillStyle = '#f9cb65';
+      for (let y = h - b.bh + 10; y < h - 8; y += 15) {
+        for (let x = b.x + 8; x < b.x + b.bw - 5; x += 13) {
+          if (Math.sin(x * 17 + y * 31) > 0.1) ctx.fillRect(x, y, 3, 5);
+        }
+      }
+    }
+
+    if (!reduce) {
+      if (Math.random() < 0.045 && rockets.length < 8) launch();
+      rockets = rockets.filter(r => {
+        r.x += r.vx;
+        r.y += r.vy;
+        ctx.fillStyle = r.c;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = r.c;
+        ctx.fillRect(r.x - 2, r.y - 6, 4, 12);
+        if (r.y <= r.target) {
+          burst(r);
+          return false;
+        }
+        return true;
+      });
+      sparks = sparks.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.life -= 0.013;
+        if (p.life <= 0) return false;
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.c;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        return true;
+      });
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(draw);
+    }
+  }
+  draw();
+})();
+</script>
+
+
+
+<!-- === NUR DARK MODE AKTIV (Einfach löschen, um Light-Modus wieder zu erlauben) === -->
+<style>
+  html, body {
+    color-scheme: dark !important;
+  }
+  .ny27-lock-light {
+    pointer-events: none !important;
+    opacity: 0.25 !important;
+    filter: grayscale(1) !important;
+    cursor: not-allowed !important;
   }
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const bannerInhalt = `
-      <div class="weihnachts-banner">
-        <span class="weihnachts-baum">🎄</span> Fröhliche Weihnachten! <span class="weihnachts-stern">✨</span>
-      </div>
-    `;
-
-    const alleElemente = Array.from(document.querySelectorAll("*"));
-
-    // 1. NUR den Banner unter "Einstellungen" im 3-Striche-Menü einfügen (Trennlinien im Menü bleiben unberührt)
-    const einstellungenBox = alleElemente.find(el =>
-      (el.tagName === "DIV" || el.tagName === "SECTION" || el.tagName === "DETAILS") &&
-      el.textContent.includes("Spielstand löschen") &&
-      el.children.length > 0
-    );
-    if (einstellungenBox) {
-      einstellungenBox.insertAdjacentHTML("afterend", `<div class="weihnachts-banner-container">${bannerInhalt}</div>`);
+(() => {
+  'use strict';
+  function enforceDarkMode() {
+    document.documentElement.classList.remove('light', 'light-mode', 'light-theme');
+    document.body.classList.remove('light', 'light-mode', 'light-theme');
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    if (document.body.getAttribute('data-theme') === 'light') {
+      document.body.setAttribute('data-theme', 'dark');
     }
 
-    // 2. Großen weißen Streifen oben unter dem Header durch Weihnachts-Lauflicht-Leiste ersetzen
-    const headerKandidaten = alleElemente.filter(el => {
-      const rect = el.getBoundingClientRect();
-      return rect.top < 100 && rect.width > 500 && rect.height > 30 && rect.height < 130 && el.textContent.includes("Wiedergeburten:");
-    });
+    document.querySelectorAll('button, [role="button"], span, div').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      const label = (el.getAttribute('aria-label') || el.title || el.id || el.className || '').toString().toLowerCase();
+      const isSun = txt === '☀' || txt === '☀️' || (el.children.length === 0 && /sun|light-mode|hell/i.test(label));
 
-    const topBar = headerKandidaten[0];
-    if (topBar) {
-      let naechstes = topBar.nextElementSibling;
-      if (naechstes && (naechstes.tagName === "HR" || naechstes.getBoundingClientRect().height <= 6)) {
-        naechstes.remove();
-      }
-
-      topBar.style.borderBottom = "none";
-      topBar.classList.add("kein-weisser-strich");
-
-      topBar.querySelectorAll("*").forEach(kind => {
-        const r = kind.getBoundingClientRect();
-        if (r.width > 500 && r.height <= 6) {
-          kind.remove();
+      if (isSun) {
+        const btn = el.closest('button, [role="button"]') || el;
+        const toggleWrap = btn.parentElement;
+        if (toggleWrap && (document.body.className.includes('light') || getComputedStyle(document.body).color === 'rgb(0, 0, 0)')) {
+          const moonBtn = [...toggleWrap.querySelectorAll('button, [role="button"]')].find(b => b !== btn);
+          if (moonBtn) moonBtn.click();
         }
-      });
+        btn.classList.add('ny27-lock-light');
+        btn.setAttribute('disabled', 'true');
+      }
+    });
+  }
 
-      const obererBereichHTML = `
-        <div class="rgb-led-leiste"></div>
-        <div class="weihnachts-banner-container weihnachts-banner-oben">${bannerInhalt}</div>
-      `;
-      topBar.insertAdjacentHTML("afterend", obererBereichHTML);
-    }
-  });
+  enforceDarkMode();
+  window.addEventListener('DOMContentLoaded', enforceDarkMode);
+})();
 </script>
 
 </body>
