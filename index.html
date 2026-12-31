@@ -1117,7 +1117,7 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 
 
 
-<!-- === TEIL 1: SILVESTER HINTERGRUND & TRANSPARENTE TOP-LEISTE === -->
+<!-- === SILVESTER 2027 HINTERGRUND + BUTTERWEICHES "WILLKOMMEN 2027" SCHILD === -->
 <style>
   html, body {
     background: transparent !important;
@@ -1148,8 +1148,93 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
     opacity: 0.8;
   }
 
-  /* Macht den schwarzen Balken oben durchsichtig und entfernt die harte weiße Linie */
-  .ny27-clean-header {
+  /* Butterweiches "WILLKOMMEN 2027" Schild ohne Ruckeln */
+  #ny27-welcome-badge {
+    position: fixed;
+    left: 28px;
+    bottom: 135px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 18px 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(22, 16, 56, 0.88), rgba(12, 9, 34, 0.92));
+    border: 1.5px solid rgba(255, 216, 90, 0.42);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.58),
+      0 0 28px rgba(167, 122, 255, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    font-family: system-ui, -apple-system, sans-serif;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #ny27-welcome-badge::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 240, 180, 0.2), transparent);
+    transform: skewX(-22deg);
+    animation: ny27Shine 6s ease-in-out infinite;
+  }
+
+  .ny27-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #d8b4fe;
+    margin-bottom: 6px;
+  }
+
+  .ny27-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffd85a;
+    box-shadow: 0 0 10px #ffd85a;
+  }
+
+  .ny27-title {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fffbeb 0%, #fde047 38%, #f472b6 75%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 14px rgba(253, 224, 71, 0.38));
+  }
+
+  @keyframes ny27Shine {
+    0%, 65% { left: -120%; }
+    100% { left: 180%; }
+  }
+
+  @media (max-width: 768px) {
+    #ny27-welcome-badge {
+      left: 16px;
+      bottom: 95px;
+      padding: 12px 18px;
+      border-radius: 16px;
+    }
+    .ny27-title {
+      font-size: 22px;
+    }
+    .ny27-tag {
+      font-size: 10.5px;
+    }
+  }
+
+  .fg-clean-header {
     background: rgba(16, 11, 48, 0.25) !important;
     backdrop-filter: blur(4px) !important;
     -webkit-backdrop-filter: blur(4px) !important;
@@ -1163,18 +1248,21 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   <div id="ny27-city"></div>
 </div>
 
+<div id="ny27-welcome-badge" aria-hidden="true">
+  <div class="ny27-tag"><span class="ny27-dot"></span> Frohes neues Jahr</div>
+  <div class="ny27-title">WILLKOMMEN 2027</div>
+</div>
+
 <script>
 (() => {
   'use strict';
 
-  // Schwarzen Balken oben durchsichtig machen
   function cleanTopBar() {
     const header = document.querySelector('header') || [...document.querySelectorAll('div, nav')].find(
       el => el.textContent.includes('Willkommen auf der Webseite') && el.getBoundingClientRect().height < 120
     );
     if (header) {
-      header.classList.add('ny27-clean-header');
-      // Falls noch ein innerer Container einen schwarzen Hintergrund hat, auch durchsichtig machen
+      header.classList.add('fg-clean-header');
       if (header.firstElementChild && header.firstElementChild.getBoundingClientRect().width > window.innerWidth * 0.8) {
         header.firstElementChild.style.background = 'transparent';
         header.firstElementChild.style.borderBottom = 'none';
@@ -1184,16 +1272,57 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   cleanTopBar();
   window.addEventListener('DOMContentLoaded', cleanTopBar);
 
-  // Silvester-Feuerwerk & Stadt
   const scene = document.getElementById('ny27-scene');
   const canvas = document.getElementById('ny27-canvas');
+  const badge = document.getElementById('ny27-welcome-badge');
   if (!scene || !canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
 
+  const bgCache = document.createElement('canvas');
+  const bgCtx = bgCache.getContext('2d');
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, dpr = 1, rockets = [], sparks = [], buildings = [];
+  let w = 0, h = 0, dpr = 1, rockets = [], sparks = [], paused = false, lastTime = 0;
   const palette = ['#ffd85a', '#ff548f', '#56e8ff', '#a77aff', '#78ffba'];
+
+  document.addEventListener('visibilitychange', () => {
+    paused = document.hidden;
+    if (!paused && !reduce) {
+      lastTime = performance.now();
+      requestAnimationFrame(draw);
+    }
+  });
+
+  function buildStaticBackground() {
+    bgCache.width = Math.round(w * dpr);
+    bgCache.height = Math.round(h * dpr);
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const sky = bgCtx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#100b30');
+    sky.addColorStop(1, '#241039');
+    bgCtx.fillStyle = sky;
+    bgCtx.fillRect(0, 0, w, h);
+
+    let x = 0;
+    while (x < w) {
+      const bw = 22 + Math.random() * 55;
+      const bh = 35 + Math.random() * Math.min(170, h * 0.25);
+      bgCtx.fillStyle = '#080d25';
+      bgCtx.fillRect(x, h - bh, bw, bh);
+
+      bgCtx.fillStyle = '#f9cb65';
+      for (let y = h - bh + 10; y < h - 8; y += 15) {
+        for (let wx = x + 8; wx < x + bw - 5; wx += 13) {
+          if (Math.sin(wx * 17 + y * 31) > 0.1) {
+            bgCtx.fillRect(wx, y, 3, 5);
+          }
+        }
+      }
+      x += bw + 2;
+    }
+  }
 
   function resize() {
     w = window.innerWidth;
@@ -1202,14 +1331,8 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildings = [];
-    let x = 0;
-    while (x < w) {
-      let bw = 22 + Math.random() * 55;
-      let bh = 35 + Math.random() * Math.min(170, h * 0.25);
-      buildings.push({ x, bw, bh });
-      x += bw + 2;
-    }
+    buildStaticBackground();
+    if (reduce) ctx.drawImage(bgCache, 0, 0, w, h);
   }
   window.addEventListener('resize', resize);
   resize();
@@ -1218,80 +1341,120 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
     rockets.push({
       x: Math.random() * w,
       y: h + 8,
-      vx: (Math.random() - 0.5) * 1.5,
-      vy: -(5 + Math.random() * 3),
-      target: h * (0.12 + Math.random() * 0.4),
+      px: 0,
+      py: h + 8,
+      vx: (Math.random() - 0.5) * 95,
+      vy: -(330 + Math.random() * 170),
+      target: h * (0.12 + Math.random() * 0.38),
       c: palette[Math.floor(Math.random() * palette.length)]
     });
   }
 
   function burst(r) {
-    for (let i = 0; i < 55; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const s = 1 + Math.random() * 4;
-      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: r.c });
+    const count = 56;
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+      const s = 65 + Math.random() * 210;
+      sparks.push({
+        x: r.x,
+        y: r.y,
+        px: r.x,
+        py: r.y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        life: 1,
+        decay: 0.72 + Math.random() * 0.35,
+        c: r.c
+      });
     }
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#100b30');
-    sky.addColorStop(1, '#241039');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
+  function draw(now = performance.now()) {
+    if (paused) return;
+    const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+    lastTime = now;
 
-    for (const b of buildings) {
-      ctx.fillStyle = '#080d25';
-      ctx.fillRect(b.x, h - b.bh, b.bw, b.bh);
-      ctx.fillStyle = '#f9cb65';
-      for (let y = h - b.bh + 10; y < h - 8; y += 15) {
-        for (let x = b.x + 8; x < b.x + b.bw - 5; x += 13) {
-          if (Math.sin(x * 17 + y * 31) > 0.1) ctx.fillRect(x, y, 3, 5);
-        }
-      }
+    // Butterweiche Sinus-Schwebe-Bewegung für das Schild (60/120/144 FPS synchron)
+    if (badge && !reduce) {
+      const floatY = Math.sin(now * 0.0016) * 5;
+      badge.style.transform = `translate3d(0, ${floatY.toFixed(2)}px, 0)`;
     }
 
+    ctx.drawImage(bgCache, 0, 0, w, h);
+
     if (!reduce) {
-      if (Math.random() < 0.045 && rockets.length < 8) launch();
-      rockets = rockets.filter(r => {
-        r.x += r.vx;
-        r.y += r.vy;
-        ctx.fillStyle = r.c;
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = r.c;
-        ctx.fillRect(r.x - 2, r.y - 6, 4, 12);
+      if (Math.random() < 2.6 * dt && rockets.length < 8) launch();
+
+      ctx.lineCap = 'round';
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.px = r.x;
+        r.py = r.y;
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+
+        ctx.strokeStyle = r.c;
+        ctx.lineWidth = 3;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(r.px, r.py + 8);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
         if (r.y <= r.target) {
           burst(r);
-          return false;
+          rockets.splice(i, 1);
         }
-        return true;
-      });
-      sparks = sparks.filter(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.045;
-        p.life -= 0.013;
-        if (p.life <= 0) return false;
-        ctx.globalAlpha = p.life;
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= Math.pow(0.28, dt);
+        p.vy = p.vy * Math.pow(0.28, dt) + 135 * dt;
+        p.life -= p.decay * dt;
+
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.globalAlpha = p.life * 0.28;
         ctx.fillStyle = p.c;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = p.c;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 4.8, 0, Math.PI * 2);
         ctx.fill();
-        return true;
-      });
+
+        ctx.globalAlpha = p.life * 0.9;
+        ctx.strokeStyle = p.c;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(p.px, p.py);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
       ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
       requestAnimationFrame(draw);
     }
   }
-  draw();
+
+  lastTime = performance.now();
+  draw(lastTime);
 })();
 </script>
 
 
+  
 
 <!-- === NUR DARK MODE AKTIV (Einfach löschen, um Light-Modus wieder zu erlauben) === -->
 <style>
