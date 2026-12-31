@@ -1454,8 +1454,6 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 </script>
 
 
-  
-
 <!-- === NUR DARK MODE AKTIV (Einfach löschen, um Light-Modus wieder zu erlauben) === -->
 <style>
   html, body {
@@ -1505,5 +1503,246 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 })();
 </script>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- === FLOGEMS WARTUNGS-MODUS OVERLAY (OHNE EIGENEN HINTERGRUND - NUTZT SILVESTER-BG) === -->
+<style>
+  #fg-wartung-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* Leicht abgedunkeltes Glas, damit das Silvester-Feuerwerk dahinter voll sichtbar bleibt */
+    background: rgba(10, 7, 26, 0.45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #ffffff;
+    text-align: center;
+    user-select: none;
+  }
+
+  .fg-wartung-card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 36px 28px 32px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(24, 17, 60, 0.88), rgba(12, 9, 34, 0.94));
+    border: 1.5px solid rgba(192, 132, 252, 0.35);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.72),
+      0 0 35px rgba(139, 92, 246, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+
+  /* Animierter Gold-Lila-Lichtstreifen oben an der Karte */
+  .fg-wartung-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #7c3aed, #ffd85a, #f472b6, #56e8ff, #7c3aed);
+    background-size: 200% 100%;
+    animation: fgWartungBar 4s linear infinite;
+  }
+
+  @keyframes fgWartungBar {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .fg-wartung-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 216, 90, 0.14);
+    border: 1px solid rgba(255, 216, 90, 0.38);
+    color: #fde047;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .fg-wartung-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fde047;
+    box-shadow: 0 0 10px #fde047;
+    animation: fgPulseDot 1.6s ease-in-out infinite;
+  }
+
+  @keyframes fgPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.55; }
+  }
+
+  .fg-wartung-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(79, 70, 229, 0.22));
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+  }
+
+  .fg-wartung-gear {
+    display: inline-block;
+    animation: fgSpinSlow 9s linear infinite;
+  }
+
+  @keyframes fgSpinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .fg-wartung-title {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, #ffffff 25%, #fde047 65%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fg-wartung-text {
+    margin: 0 0 22px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+
+  .fg-wartung-progress-wrap {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .fg-wartung-progress-bar {
+    width: 42%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c3aed, #f472b6, #fde047);
+    animation: fgProgressSlide 2.6s ease-in-out infinite;
+  }
+
+  @keyframes fgProgressSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(260%); }
+  }
+
+  .fg-wartung-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+
+  .fg-wartung-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  /* Optionaler kleiner "Reload"-Button */
+  .fg-wartung-btn {
+    margin-top: 20px;
+    padding: 11px 22px;
+    border-radius: 14px;
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(79, 70, 229, 0.35));
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .fg-wartung-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.65), rgba(79, 70, 229, 0.55));
+  }
+</style>
+
+<div id="fg-wartung-overlay" role="dialog" aria-modal="true" aria-labelledby="fg-wartung-heading">
+  <div class="fg-wartung-card">
+    <div class="fg-wartung-pill">
+      <span class="fg-wartung-pulse"></span> Wartungsarbeiten
+    </div>
+
+    <div class="fg-wartung-icon">
+      <span class="fg-wartung-gear">⚙️</span>
+    </div>
+
+    <h1 id="fg-wartung-heading" class="fg-wartung-title">Wir sind gleich wieder da!</h1>
+
+    <p class="fg-wartung-text">
+      <strong>FloGems</strong> befindet sich aktuell im Wartungsmodus, weil wir gerade neue Updates und Verbesserungen für euch einbauen.
+    </p>
+
+    <div class="fg-wartung-progress-wrap">
+      <div class="fg-wartung-progress-bar"></div>
+    </div>
+
+    <div class="fg-wartung-meta">
+      <span class="fg-wartung-chip">✨ FloGems</span>
+      <span class="fg-wartung-chip">🔒 Spielstände bleiben sicher</span>
+    </div>
+
+    <button class="fg-wartung-btn" type="button" onclick="location.reload()">
+      🔄 Seite neu laden
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  // Blockiert Scrollen & Tastatur-Interaktionen im Hintergrund, solange Wartung aktiv ist
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+})();
+</script>
+
+  
 </body>
 </html>
