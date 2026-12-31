@@ -303,7 +303,9 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
 @keyframes themeRipple{from{opacity:.8;transform:scale(.92)}to{opacity:0;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){#thm.theme-pulse::after{animation:none;display:none}}
 </style>
-</head>
+<style id="snake-style">
+#snakeGame[hidden]{display:none!important}.snake-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px}.snake-score>div{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:10px 5px;text-align:center;color:var(--mute);font-size:11px;font-weight:800}.snake-score b{display:block;font-size:24px;color:var(--ink);margin-top:3px}.snake-box{position:relative;max-width:430px;width:100%;aspect-ratio:1;margin:0 auto;background:#130d26;border:2px solid #6b4a9d;border-radius:18px;padding:6px;box-shadow:0 14px 34px #08031a40}.snake-box canvas{display:block;width:100%;height:100%;border-radius:11px;touch-action:none;user-select:none}.snake-overlay{position:absolute;inset:6px;border-radius:11px;background:#130d26e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;padding:18px}.snake-overlay[hidden]{display:none!important}.snake-overlay strong{font-size:clamp(24px,6vw,36px)}.snake-overlay p{font-size:14px;line-height:1.5;max-width:280px;color:#ded3f2;margin:0}.snake-overlay .mini-cta{min-width:150px}
+</style></head>
 <body>
 <div id="reloadSplash" role="status" aria-live="polite" aria-label="Spiel wird geladen">
   <div class="splash-inner">
@@ -335,9 +337,10 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
   <div class="nav-top"><b>Spiele-Auswahl</b><button id="gameNavClose" type="button" aria-label="Menü schließen">×</button></div>
   <div class="nav-label">SPIELE</div>
   <div class="nav-items">
-    <button type="button" data-select-game="klicker" class="nav-entry selected"><span>Klicker</span><small>OG</small></button>
-    <button type="button" data-select-game="ttt" class="nav-entry"><span>Tic Tac Toe</span><small>BOT & 2P</small></button>
-    <button type="button" data-select-game="reaction" class="nav-entry"><span>Reaktionstest</span><small>(BETA)</small></button>
+    <button type="button" data-select-game="klicker" class="nav-entry selected"><span>Klicker</span><small>(OG)</small></button>
+    <button type="button" data-select-game="ttt" class="nav-entry"><span>Tic Tac Toe X – 4 & 5 Gewinne</span></button>
+      <button type="button" data-select-game="snake" class="nav-entry"><span>Snake</span></button>
+    <button type="button" data-select-game="reaction" class="nav-entry"><span>Reaktionstest</span><small>X</small></button>
   </div>
   <div class="nav-category">
     <div class="nav-label">EINSTELLUNGEN</div>
@@ -452,7 +455,7 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
 </main>
 
 <main id="otherGames" hidden>
-  <div class="mini-hero"><span class="eyebrow">DEINE SPIELESAMMLUNG</span><h1 id="otherTitle">Tic Tac Toe</h1><p id="otherSubtitle">Spiele gegen die KI oder mit einem Freund.</p></div>
+  <div class="mini-hero"><span class="eyebrow">DEINE SPIELESAMMLUNG</span><h1 id="otherTitle">Tic Tac Toe X – 4 & 5 Gewinne</h1><p id="otherSubtitle">Spiele gegen die KI oder mit einem Freund.</p></div>
   <section id="ticGame" class="mini-content" hidden>
     <button type="button" id="tttOptionsToggle" class="options-button" aria-expanded="false" aria-controls="tttOptionsContent"><span class="settings-sym">⚙</span><span><strong>Spieloptionen</strong><small id="tttOptionsSummary">3×3 · Gegen KI · Mittel</small></span><b class="chevr">⌄</b></button>
     <div id="tttOptionsContent" class="options-collapse" aria-hidden="true" inert><div class="options-inner">
@@ -461,7 +464,7 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
       <div class="option-box"><label>Spielfeldgröße <small id="winningRule">3 Zeichen in einer Reihe gewinnen.</small></label><div class="mini-segment"><button type="button" class="active" data-board-size="3">3×3</button><button type="button" data-board-size="4">4×4</button><button type="button" data-board-size="5">5×5</button></div></div>
     </div></div>
     <div id="tttStatus" class="ttt-status" role="status" aria-live="polite">Du beginnst mit X.</div>
-    <div id="tttBoard" class="ttt-board" role="group" aria-label="Tic Tac Toe Spielfeld"></div>
+    <div id="tttBoard" class="ttt-board" role="group" aria-label="Tic Tac Toe X – 4 & 5 Gewinne Spielfeld"></div>
     <div class="game-scores"><div><small id="tttXName">DU (X)</small><b id="tttXScore">0</b></div><div><small>UNENTSCHIEDEN</small><b id="tttDrawScore">0</b></div><div><small id="tttOName">KI (O)</small><b id="tttOScore">0</b></div></div>
     <div class="mini-actions"><button type="button" class="mini-cta" id="tttRestart">↻ Neue Runde</button><button type="button" class="mini-cta outline" id="tttResetScores">Punkte zurücksetzen</button></div>
     <p class="hint">X beginnt jede Runde. Größe und Schwierigkeit kannst du unter Spieloptionen ändern.</p>
@@ -475,9 +478,16 @@ body.privacy-pending .privacy-bar{box-shadow:0 20px 90px #08020de0,0 0 0 1px #a5
     <div class="mini-actions"><button type="button" id="reactionRestart" class="mini-cta">↻ Nochmal spielen</button><button type="button" class="mini-cta outline" id="reactionReset">Bestzeit zurücksetzen</button></div>
     <p class="hint">Die Zeiten werden in Millisekunden gemessen.</p>
   </section>
+
+    <section id="snakeGame" class="mini-content" hidden>
+      <div class="snake-score"><div>PUNKTE <b id="snakeScore">0</b></div><div>REKORD <b id="snakeBest">0</b></div><div>LEVEL <b id="snakeLevel">1</b></div></div>
+      <div class="snake-box"><canvas id="snakeCanvas" width="400" height="400" aria-label="Snake Spielfeld, auf dem Handy wischen"></canvas><div id="snakeOverlay" class="snake-overlay"><strong id="snakeMessage">🐍 Snake</strong><p id="snakeHint">Sammle die Früchte. Vermeide die Wand und deinen eigenen Körper!</p><button type="button" id="snakeStart" class="mini-cta">▶ Spielen</button></div></div>
+      <div class="mini-actions"><button type="button" class="mini-cta outline" id="snakePause">⏸ Pause</button><button type="button" class="mini-cta outline" id="snakeRestart">↻ Neue Runde</button></div>
+      <p class="hint">📱 Mit dem Finger über das Spielfeld wischen · ⌨️ Pfeiltasten oder WASD</p>
+    </section>
 </main>
 
-<footer class="ver" id="footerVer"><span>FloGems · Version 1.3.1 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
+<footer class="ver" id="footerVer"><span>FloGems · Version 1.3.2 · Entwickelt von Florian ·</span><button type="button" id="privacySettings">Cookie-Einstellungen</button><span>·</span><button type="button" id="privacyLink">Datenschutz</button></footer>
 <div class="privacy-shield" id="privacyShield" hidden aria-hidden="true"></div>
 <div class="privacy-bar" id="privacyBanner" role="dialog" aria-labelledby="privacyTitle" aria-describedby="privacyText" hidden>
   <h2 id="privacyTitle">Cookies &amp; Datenschutz</h2>
@@ -697,7 +707,7 @@ $("#dyClaimBtn").onclick=()=>{
 };
 
 /* Fester Begrüßungstext, ohne Serververbindung oder Verwaltungsbereich. */
-$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.3.1";
+$("#hdrStatusText").textContent="Willkommen auf der Webseite · Version 1.3.2";
 /* Einstellungen, Profil, Design & Schließen bei Klick außerhalb */
 const iFx=$("#iFx");
 function fields(){
@@ -988,7 +998,7 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   'use strict';
   const el=id=>document.getElementById(id);
   const nav=el('gameNav'),backdrop=el('gameNavBackdrop'),trigger=el('gameOpen');
-  const names={klicker:'Klicker',ttt:'Tic Tac Toe',reaction:'Reaktionstest'};
+  const names={klicker:'Klicker',ttt:'Tic Tac Toe X – 4 & 5 Gewinne',reaction:'Reaktionstest',snake:'Snake'};
   let current='klicker';
   let navTimer=0;
   let closingNav=false;
@@ -1021,12 +1031,13 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
   function selectGame(game){
     if(!Object.prototype.hasOwnProperty.call(names,game))return;
     if(current==='reaction'&&game!=='reaction')cancelReaction();
+      if(current==='snake'&&game!=='snake')window.pauseSnakeOnExit?.();
     current=game;
     el('originalGame').hidden=game!=='klicker';el('otherGames').hidden=game==='klicker';
-    el('ticGame').hidden=game!=='ttt';el('reactionGame').hidden=game!=='reaction';
+    el('ticGame').hidden=game!=='ttt';el('reactionGame').hidden=game!=='reaction';el('snakeGame').hidden=game!=='snake';
     if(game!=='klicker'){
       el('otherTitle').textContent=names[game];
-      el('otherSubtitle').textContent=game==='ttt'?'Spiele gegen die KI oder mit einem Freund.':'Fordere deine Reflexe heraus und knacke deinen Rekord.';
+      el('otherSubtitle').textContent=game==='ttt'?'Spiele gegen die KI oder mit einem Freund.':game==='snake'?'Sammle Früchte und knacke deinen Rekord.':'Fordere deine Reflexe heraus und knacke deinen Rekord.';
     }
     nav.querySelectorAll('[data-select-game]').forEach(x=>x.classList.toggle('selected',x.dataset.selectGame===game));
     document.title=game==='klicker'?'Klicker':'Klicker · '+names[game];closeGames();window.scrollTo(0,0);
@@ -1111,11 +1122,263 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 })();
 </script>
 
+<!-- === Snake-Geim === -->
+<script id="snake-logic">(()=>{'use strict';
+const $=id=>document.getElementById(id),cv=$('snakeCanvas'),ctx=cv.getContext('2d'),N=20,C=20;let snake=[],direction={x:1,y:0},pending={x:1,y:0},food=null,points=0,best=0,playing=false,paused=false,turnLocked=false,timer=null;const KEY='flogems-snake-best';
+try{if(window.privacyStoreEnabled?.())best=Math.max(0,Number(localStorage.getItem(KEY))||0)}catch(e){};
+function scores(){$('snakeScore').textContent=points;$('snakeBest').textContent=best;$('snakeLevel').textContent=1+Math.floor(points/5)}
+function placeFood(){const empty=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!snake.some(p=>p.x===x&&p.y===y))empty.push({x,y});food=empty.length?empty[Math.floor(Math.random()*empty.length)]:null}
+function draw(){ctx.fillStyle='#140e28';ctx.fillRect(0,0,400,400);ctx.strokeStyle='#2b2145';ctx.lineWidth=.7;for(let i=1;i<N;i++){ctx.beginPath();ctx.moveTo(i*C,0);ctx.lineTo(i*C,400);ctx.moveTo(0,i*C);ctx.lineTo(400,i*C);ctx.stroke()}if(food){ctx.shadowColor='#ff609c';ctx.shadowBlur=15;ctx.fillStyle='#ff609c';ctx.beginPath();ctx.arc(food.x*C+10,food.y*C+10,7,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}snake.forEach((p,i)=>{ctx.fillStyle=i===0?'#dfb5ff':i%2?'#8c4de8':'#a56cf5';ctx.beginPath();ctx.roundRect(p.x*C+1,p.y*C+1,C-2,C-2,5);ctx.fill()})}
+function overlay(title,desc,button){$('snakeMessage').textContent=title;$('snakeHint').textContent=desc;$('snakeStart').textContent=button;$('snakeOverlay').hidden=false}
+function stop(){clearTimeout(timer);timer=null;playing=false;paused=false;$('snakePause').textContent='⏸ Pause'}
+function reset(){stop();snake=[{x:6,y:10},{x:5,y:10},{x:4,y:10}];direction={x:1,y:0};pending={...direction};points=0;turnLocked=false;placeFood();scores();draw();overlay('Snake','Sammle Früchte und vermeide die Wände!','▶ Spielen')}
+function end(){stop();overlay('Spiel vorbei!','Du hast '+points+' Punkte gesammelt.','↻ Noch einmal')}
+function step(){if(!playing||paused)return;direction=pending;turnLocked=false;const head={x:snake[0].x+direction.x,y:snake[0].y+direction.y};const eat=food&&head.x===food.x&&head.y===food.y;const occupied=snake.slice(0,eat?snake.length:-1);if(head.x<0||head.y<0||head.x>=N||head.y>=N||occupied.some(p=>p.x===head.x&&p.y===head.y)){end();return}snake.unshift(head);if(eat){points++;if(points>best){best=points;try{if(window.privacyStoreEnabled?.())localStorage.setItem(KEY,String(best))}catch(e){}}placeFood()}else snake.pop();scores();draw();if(!food){stop();overlay('Gewonnen!','Du hast das ganze Feld gefüllt!','↻ Noch einmal');return}timer=setTimeout(step,Math.max(65,155-points*3))}
+function start(){reset();playing=true;$('snakeOverlay').hidden=true;step()}
+function turn(x,y){if(!playing||paused||turnLocked)return;if(x===-direction.x&&y===-direction.y)return;pending={x,y};turnLocked=true}
+function pause(){if(!playing){start();return}paused=!paused;clearTimeout(timer);timer=null;$('snakePause').textContent=paused?'▶ Weiter':'⏸ Pause';if(paused)overlay('Pause','Deine Runde ist angehalten.','▶ Weiter');else{$('snakeOverlay').hidden=true;step()}}
+$('snakeStart').addEventListener('click',()=>playing&&paused?pause():start());$('snakePause').addEventListener('click',pause);$('snakeRestart').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if($('snakeGame').hidden)return;const map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};const dir=map[e.key]||map[e.key.toLowerCase()];if(dir){e.preventDefault();turn(...dir)}else if(e.key===' '){e.preventDefault();pause()}});
+let x0=0,y0=0;cv.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});cv.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;if(Math.abs(dx)>Math.abs(dy))turn(Math.sign(dx),0);else turn(0,Math.sign(dy))},{passive:true});
+window.pauseSnakeOnExit=()=>{if(playing&&!paused)pause()};reset();
+})();</script></body>
+</html>
 
 
 
 
 
+
+
+<!-- === TEIL 1: SILVESTER HINTERGRUND & TRANSPARENTE TOP-LEISTE === -->
+<style>
+  html, body {
+    background: transparent !important;
+  }
+
+  #ny27-scene {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+  }
+
+  #ny27-scene canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  #ny27-city {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 23%;
+    background: linear-gradient(transparent, #090b25 80%);
+    opacity: 0.8;
+  }
+
+  /* Macht den schwarzen Balken oben durchsichtig und entfernt die harte weiße Linie */
+  .ny27-clean-header {
+    background: rgba(16, 11, 48, 0.25) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+</style>
+
+<div id="ny27-scene" aria-hidden="true">
+  <canvas id="ny27-canvas"></canvas>
+  <div id="ny27-city"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Schwarzen Balken oben durchsichtig machen
+  function cleanTopBar() {
+    const header = document.querySelector('header') || [...document.querySelectorAll('div, nav')].find(
+      el => el.textContent.includes('Willkommen auf der Webseite') && el.getBoundingClientRect().height < 120
+    );
+    if (header) {
+      header.classList.add('ny27-clean-header');
+      // Falls noch ein innerer Container einen schwarzen Hintergrund hat, auch durchsichtig machen
+      if (header.firstElementChild && header.firstElementChild.getBoundingClientRect().width > window.innerWidth * 0.8) {
+        header.firstElementChild.style.background = 'transparent';
+        header.firstElementChild.style.borderBottom = 'none';
+      }
+    }
+  }
+  cleanTopBar();
+  window.addEventListener('DOMContentLoaded', cleanTopBar);
+
+  // Silvester-Feuerwerk & Stadt
+  const scene = document.getElementById('ny27-scene');
+  const canvas = document.getElementById('ny27-canvas');
+  if (!scene || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, dpr = 1, rockets = [], sparks = [], buildings = [];
+  const palette = ['#ffd85a', '#ff548f', '#56e8ff', '#a77aff', '#78ffba'];
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildings = [];
+    let x = 0;
+    while (x < w) {
+      let bw = 22 + Math.random() * 55;
+      let bh = 35 + Math.random() * Math.min(170, h * 0.25);
+      buildings.push({ x, bw, bh });
+      x += bw + 2;
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function launch() {
+    rockets.push({
+      x: Math.random() * w,
+      y: h + 8,
+      vx: (Math.random() - 0.5) * 1.5,
+      vy: -(5 + Math.random() * 3),
+      target: h * (0.12 + Math.random() * 0.4),
+      c: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
+
+  function burst(r) {
+    for (let i = 0; i < 55; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = 1 + Math.random() * 4;
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: r.c });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#100b30');
+    sky.addColorStop(1, '#241039');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    for (const b of buildings) {
+      ctx.fillStyle = '#080d25';
+      ctx.fillRect(b.x, h - b.bh, b.bw, b.bh);
+      ctx.fillStyle = '#f9cb65';
+      for (let y = h - b.bh + 10; y < h - 8; y += 15) {
+        for (let x = b.x + 8; x < b.x + b.bw - 5; x += 13) {
+          if (Math.sin(x * 17 + y * 31) > 0.1) ctx.fillRect(x, y, 3, 5);
+        }
+      }
+    }
+
+    if (!reduce) {
+      if (Math.random() < 0.045 && rockets.length < 8) launch();
+      rockets = rockets.filter(r => {
+        r.x += r.vx;
+        r.y += r.vy;
+        ctx.fillStyle = r.c;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = r.c;
+        ctx.fillRect(r.x - 2, r.y - 6, 4, 12);
+        if (r.y <= r.target) {
+          burst(r);
+          return false;
+        }
+        return true;
+      });
+      sparks = sparks.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.life -= 0.013;
+        if (p.life <= 0) return false;
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.c;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        return true;
+      });
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(draw);
+    }
+  }
+  draw();
+})();
+</script>
+
+
+
+
+
+
+
+<!-- === NUR DARK MODE AKTIV (Einfach löschen, um Light-Modus wieder zu erlauben) === -->
+<style>
+  html, body {
+    color-scheme: dark !important;
+  }
+  .ny27-lock-light {
+    pointer-events: none !important;
+    opacity: 0.25 !important;
+    filter: grayscale(1) !important;
+    cursor: not-allowed !important;
+  }
+</style>
+
+
+<script>
+(() => {
+  'use strict';
+  function enforceDarkMode() {
+    document.documentElement.classList.remove('light', 'light-mode', 'light-theme');
+    document.body.classList.remove('light', 'light-mode', 'light-theme');
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    if (document.body.getAttribute('data-theme') === 'light') {
+      document.body.setAttribute('data-theme', 'dark');
+    }
+
+    document.querySelectorAll('button, [role="button"], span, div').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      const label = (el.getAttribute('aria-label') || el.title || el.id || el.className || '').toString().toLowerCase();
+      const isSun = txt === '☀' || txt === '☀️' || (el.children.length === 0 && /sun|light-mode|hell/i.test(label));
+
+      if (isSun) {
+        const btn = el.closest('button, [role="button"]') || el;
+        const toggleWrap = btn.parentElement;
+        if (toggleWrap && (document.body.className.includes('light') || getComputedStyle(document.body).color === 'rgb(0, 0, 0)')) {
+          const moonBtn = [...toggleWrap.querySelectorAll('button, [role="button"]')].find(b => b !== btn);
+          if (moonBtn) moonBtn.click();
+        }
+        btn.classList.add('ny27-lock-light');
+        btn.setAttribute('disabled', 'true');
+      }
+    });
+  }
+
+  enforceDarkMode();
+  window.addEventListener('DOMContentLoaded', enforceDarkMode);
+})();
+</script>
 
 <!-- === SILVESTER 2027 HINTERGRUND + BUTTERWEICHES "WILLKOMMEN 2027" SCHILD === -->
 <style>
@@ -1454,295 +1717,5 @@ addEventListener("load",()=>moveInd(document.querySelector(".tabs .on")));
 </script>
 
 
-<!-- === NUR DARK MODE AKTIV (Einfach löschen, um Light-Modus wieder zu erlauben) === -->
-<style>
-  html, body {
-    color-scheme: dark !important;
-  }
-  .ny27-lock-light {
-    pointer-events: none !important;
-    opacity: 0.25 !important;
-    filter: grayscale(1) !important;
-    cursor: not-allowed !important;
-  }
-</style>
-
-<script>
-(() => {
-  'use strict';
-  function enforceDarkMode() {
-    document.documentElement.classList.remove('light', 'light-mode', 'light-theme');
-    document.body.classList.remove('light', 'light-mode', 'light-theme');
-    if (document.documentElement.getAttribute('data-theme') === 'light') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-    if (document.body.getAttribute('data-theme') === 'light') {
-      document.body.setAttribute('data-theme', 'dark');
-    }
-
-    document.querySelectorAll('button, [role="button"], span, div').forEach(el => {
-      const txt = (el.textContent || '').trim();
-      const label = (el.getAttribute('aria-label') || el.title || el.id || el.className || '').toString().toLowerCase();
-      const isSun = txt === '☀' || txt === '☀️' || (el.children.length === 0 && /sun|light-mode|hell/i.test(label));
-
-      if (isSun) {
-        const btn = el.closest('button, [role="button"]') || el;
-        const toggleWrap = btn.parentElement;
-        if (toggleWrap && (document.body.className.includes('light') || getComputedStyle(document.body).color === 'rgb(0, 0, 0)')) {
-          const moonBtn = [...toggleWrap.querySelectorAll('button, [role="button"]')].find(b => b !== btn);
-          if (moonBtn) moonBtn.click();
-        }
-        btn.classList.add('ny27-lock-light');
-        btn.setAttribute('disabled', 'true');
-      }
-    });
-  }
-
-  enforceDarkMode();
-  window.addEventListener('DOMContentLoaded', enforceDarkMode);
-})();
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <!-- === FLOGEMS WARTUNGS-MODUS OVERLAY (OHNE EIGENEN HINTERGRUND - NUTZT SILVESTER-BG) === -->
-<style>
-  #fg-wartung-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    /* Leicht abgedunkeltes Glas, damit das Silvester-Feuerwerk dahinter voll sichtbar bleibt */
-    background: rgba(10, 7, 26, 0.45);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #ffffff;
-    text-align: center;
-    user-select: none;
-  }
-
-  .fg-wartung-card {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    padding: 36px 28px 32px;
-    border-radius: 26px;
-    background: linear-gradient(145deg, rgba(24, 17, 60, 0.88), rgba(12, 9, 34, 0.94));
-    border: 1.5px solid rgba(192, 132, 252, 0.35);
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.72),
-      0 0 35px rgba(139, 92, 246, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    overflow: hidden;
-  }
-
-  /* Animierter Gold-Lila-Lichtstreifen oben an der Karte */
-  .fg-wartung-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #7c3aed, #ffd85a, #f472b6, #56e8ff, #7c3aed);
-    background-size: 200% 100%;
-    animation: fgWartungBar 4s linear infinite;
-  }
-
-  @keyframes fgWartungBar {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
-
-  .fg-wartung-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(255, 216, 90, 0.14);
-    border: 1px solid rgba(255, 216, 90, 0.38);
-    color: #fde047;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-
-  .fg-wartung-pulse {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #fde047;
-    box-shadow: 0 0 10px #fde047;
-    animation: fgPulseDot 1.6s ease-in-out infinite;
-  }
-
-  @keyframes fgPulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.45); opacity: 0.55; }
-  }
-
-  .fg-wartung-icon {
-    width: 72px;
-    height: 72px;
-    margin: 0 auto 18px;
-    border-radius: 20px;
-    display: grid;
-    place-items: center;
-    font-size: 34px;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(79, 70, 229, 0.22));
-    border: 1px solid rgba(192, 132, 252, 0.4);
-    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
-  }
-
-  .fg-wartung-gear {
-    display: inline-block;
-    animation: fgSpinSlow 9s linear infinite;
-  }
-
-  @keyframes fgSpinSlow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .fg-wartung-title {
-    margin: 0 0 10px;
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    background: linear-gradient(135deg, #ffffff 25%, #fde047 65%, #c084fc 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .fg-wartung-text {
-    margin: 0 0 22px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: #cbd5e1;
-  }
-
-  .fg-wartung-progress-wrap {
-    width: 100%;
-    height: 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-    margin-bottom: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .fg-wartung-progress-bar {
-    width: 42%;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #7c3aed, #f472b6, #fde047);
-    animation: fgProgressSlide 2.6s ease-in-out infinite;
-  }
-
-  @keyframes fgProgressSlide {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(260%); }
-  }
-
-  .fg-wartung-meta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 12.5px;
-    color: #94a3b8;
-  }
-
-  .fg-wartung-chip {
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
-    font-weight: 600;
-  }
-
-  /* Optionaler kleiner "Reload"-Button */
-  .fg-wartung-btn {
-    margin-top: 20px;
-    padding: 11px 22px;
-    border-radius: 14px;
-    border: 1px solid rgba(192, 132, 252, 0.45);
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(79, 70, 229, 0.35));
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-
-  .fg-wartung-btn:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.65), rgba(79, 70, 229, 0.55));
-  }
-</style>
-
-<div id="fg-wartung-overlay" role="dialog" aria-modal="true" aria-labelledby="fg-wartung-heading">
-  <div class="fg-wartung-card">
-    <div class="fg-wartung-pill">
-      <span class="fg-wartung-pulse"></span> Wartungsarbeiten
-    </div>
-
-    <div class="fg-wartung-icon">
-      <span class="fg-wartung-gear">⚙️</span>
-    </div>
-
-    <h1 id="fg-wartung-heading" class="fg-wartung-title">Wir sind gleich wieder da!</h1>
-
-    <p class="fg-wartung-text">
-      <strong>FloGems</strong> befindet sich aktuell im Wartungsmodus, weil wir gerade neue Updates und Verbesserungen für euch einbauen.
-    </p>
-
-    <div class="fg-wartung-progress-wrap">
-      <div class="fg-wartung-progress-bar"></div>
-    </div>
-
-    <div class="fg-wartung-meta">
-      <span class="fg-wartung-chip">✨ FloGems</span>
-      <span class="fg-wartung-chip">🔒 Spielstände bleiben sicher</span>
-    </div>
-
-    <button class="fg-wartung-btn" type="button" onclick="location.reload()">
-      🔄 Seite neu laden
-    </button>
-  </div>
-</div>
-
-<script>
-(() => {
-  'use strict';
-  // Blockiert Scrollen & Tastatur-Interaktionen im Hintergrund, solange Wartung aktiv ist
-  document.documentElement.style.overflow = 'hidden';
-  document.body.style.overflow = 'hidden';
-})();
-</script>
-
-  
 </body>
 </html>
